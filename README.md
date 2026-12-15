@@ -62,3 +62,10 @@ TypeScript types ship in `index.d.ts` (`"types": "./index.d.ts"`). Still **zero 
 - **Live Telemetry & Audit API:** https://sovereign-chronos.vercel.app/api/audit/gsr-761
 - **Author & Specification:** https://sovereign-chronos.vercel.app/about
 - **Source Repository:** https://github.com/XAVIER-MOORKATTIL/sovereign-chronos
+
+## Official Government Distribution (MeitY OpenForge)
+
+- [MeitY OpenForge Project Portal](https://openforge.gov.in/projects/bharat-ist-audit)
+- [Official .gov.in Git Repository (v1.1.1)](https://openforge.gov.in/plugins/git/bharat-ist-audit/bharat-ist-audit)
+- [G.S.R. 761(E) Compliance & CSIR-NPL Wiki Guide](https://openforge.gov.in/wiki/index.php?group_id=5862&pagename=BharatIstAuditGuide)
+
