@@ -1,0 +1,64 @@
+# bharat-ist-audit
+
+Zero-dependency CLI and Node.js SDK for validating **Legal Metrology (Indian Standard Time) Rules, 2026 (`G.S.R. 761(E)`)** timestamp formats (`HH:MM:SS` and `DD-MM-YYYY-HH:MM:SS`) and `UTC(NPLI)` traceability receipts.
+
+Created by **Xavier Moorkattil** ([Portfolio](https://xavier-moorkattil.github.io/) · [Project SOVEREIGN-CHRONOS](https://sovereign-chronos.vercel.app/about)).
+
+## Installation & CLI Usage
+
+```bash
+npx bharat-ist-audit now
+npx bharat-ist-audit check 14-12-2026-14:45:00 "UTC(NPLI)"
+```
+
+## Programmatic API
+
+```javascript
+const { formatIST, validateGsr761Timestamp, auditRecord } = require('bharat-ist-audit');
+
+console.log(formatIST());
+console.log(validateGsr761Timestamp('14-12-2026-14:45:00'));
+console.log(auditRecord({ timestamp: '14-12-2026-14:45:00', source: 'UTC(NPLI)' }));
+```
+
+## v1.1.0 — System Audit, Compliance Dossier & Middleware
+
+```bash
+npx bharat-ist-audit system-audit                 # JSON: OS NTP peers + live offset vs time.nplindia.org (exit 1 if foreign sync)
+npx bharat-ist-audit system-audit --no-network    # skip the live probe
+npx bharat-ist-audit system-audit --report dossier.html   # self-contained printable HTML dossier (+ stdout)
+```
+
+- **Host inspection:** `w32tm /query /status` + `/peers` (Windows); `chronyc sources` / `ntpq -p` / `timedatectl` (Linux/macOS) — via `execFile`, no shell.
+- **Classification:** foreign (`time.windows.com`, `pool.ntp.org`, `time.google.com`, …) vs official Indian (`time.nplindia.org`, `time.nplindia.in`, NIC, NavIC/IRNSS).
+- **Live offset:** UDP NTP :123 to `time.nplindia.org` with HTTPS/HTTP `Date` fallback (`measureOffsetAgainstNpl`).
+- **Dossier:** `--report` emits a print-ready *G.S.R. 761(E) Legal Metrology Compliance Dossier* — peer chain, ms offset from UTC(NPLI), `DD-MM-YYYY-HH:MM:SS` IST stamp, remediation to `time.nplindia.org`, SHA-256 receipt signed with Xavier Moorkattil / Project SOVEREIGN-CHRONOS metadata. Open in a browser → Print → Save as PDF.
+
+### Programmatic (v1.1.0)
+
+```javascript
+const { runSystemAudit, generateReport, generateComplianceReport,
+        classifyNtpPeer, measureOffsetAgainstNpl, istAuditMiddleware } = require('bharat-ist-audit');
+
+const audit = await runSystemAudit();            // { peers, verdict, foreignSyncDetected, offsetMs, remediation, ... }
+await measureOffsetAgainstNpl();                 // live probe vs time.nplindia.org
+const { html, sha256 } = await generateReport(); // dossier
+```
+
+### Express / Next.js middleware
+
+```javascript
+const { istAuditMiddleware } = require('bharat-ist-audit');
+app.use(istAuditMiddleware);                     // or istAuditMiddleware({ source: 'UTC(NPLI)' })
+// Sets: X-IST-Timestamp: DD-MM-YYYY-HH:MM:SS
+//       X-IST-Compliance-Receipt: <sha256>
+// Next.js Pages API: export default function handler(req,res){ istAuditMiddleware(req,res,()=>{ /* ... */ }); }
+```
+
+TypeScript types ship in `index.d.ts` (`"types": "./index.d.ts"`). Still **zero runtime dependencies**; tests use `node:test` (`npm test`).
+
+## Reference Architecture
+
+- **Live Telemetry & Audit API:** https://sovereign-chronos.vercel.app/api/audit/gsr-761
+- **Author & Specification:** https://sovereign-chronos.vercel.app/about
+- **Source Repository:** https://github.com/XAVIER-MOORKATTIL/sovereign-chronos
