@@ -59,7 +59,7 @@ test('CLI fleet-audit with report file target',()=>{
  fs.rmSync(dir,{recursive:true,force:true});
 });
 test('version 2.1.0 + zero deps',()=>{
- assert.equal(lib.VERSION,'3.0.0');
- const pkg=require('../package.json');assert.equal(pkg.version,'3.0.0');
+ assert.equal(lib.VERSION,'3.0.1');
+ const pkg=require('../package.json');assert.equal(pkg.version,'3.0.1');
  assert.ok(!pkg.dependencies||Object.keys(pkg.dependencies).length===0);
 });

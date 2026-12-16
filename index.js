@@ -169,7 +169,7 @@ module.exports = {
   merkleRoot: fleetLib.merkleRoot,
   canonicalJson: fleetLib.canonical,
   generateFleetReport: fleetLib.generateFleetReport,
-  // v3.0.0 Sovereign Timing Enforcement, Control Plane, & Statutory Sector Profiles
+  // v3.0.1 Sovereign Timing Enforcement, Control Plane, & Statutory Sector Profiles
   enforce: enforcerLib.enforce,
   generateEnforcerConfig: enforcerLib.generateEnforcerConfig,
   guard: enforcerLib.guard,
@@ -190,6 +190,6 @@ module.exports = {
   createLedgerEntry: attestationLib.createLedgerEntry,
   computeLedgerEntryHash: attestationLib.computeLedgerEntryHash,
   canonicalStringify: attestationLib.canonicalStringify,
-  // v3.0.0 Version Bump
-  VERSION: '3.0.0'
+  // v3.0.1 Version Bump
+  VERSION: '3.0.1'
 };

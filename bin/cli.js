@@ -187,6 +187,29 @@ if (command === 'now') {
     } catch (e) { console.error('fleet-audit failed: ' + e.message); process.exitCode = 2; return; }
   })();
 } else {
-console.error('Usage:\n  bharat-ist-audit now\n  bharat-ist-audit check <DD-MM-YYYY-HH:MM:SS|HH:MM:SS> [source]\n  bharat-ist-audit system-audit [--report dossier.html] [--no-network]\n  bharat-ist-audit fleet-audit --targets hosts.json --report fleet-dossier.html');
-process.exitCode = 1;
+const usageText = [
+  'Usage:',
+  '  bharat-ist-audit now',
+  '  bharat-ist-audit check <DD-MM-YYYY-HH:MM:SS|HH:MM:SS> [source]',
+  '  bharat-ist-audit system-audit [--report dossier.html] [--no-network] [--profile <sector>]',
+  '  bharat-ist-audit fleet-audit --targets hosts.json --report fleet-dossier.html',
+  '  bharat-ist-audit hardware-audit',
+  '  bharat-ist-audit sector-audit [--profile telecom-5g|power-pmu|finance-sebi|cert-in|govt-general] [--no-network]',
+  '  bharat-ist-audit enforce --daemon <chrony|linuxptp|w32tm> [--dry-run|--apply]',
+  '  bharat-ist-audit guard',
+  '  bharat-ist-audit serve [--port 9761]',
+  '  bharat-ist-audit keygen [--out-dir ./keys]',
+  '  bharat-ist-audit verify-ledger <entry.json>',
+  '  bharat-ist-audit --version | --help'
+].join('\n');
+if (process.argv[2] === '--version' || process.argv[2] === '-v') {
+  console.log(require('../package.json').version);
+  process.exitCode = 0;
+} else if (process.argv[2] === '--help' || process.argv[2] === '-h') {
+  console.log(usageText);
+  process.exitCode = 0;
+} else {
+  console.error(usageText);
+  process.exitCode = 1;
+}
 }

@@ -23,8 +23,8 @@ const {
   VERSION
 } = require('../index');
 
-test('v3.0.0 version and metadata exports', () => {
-  assert.strictEqual(VERSION, '3.0.0');
+test('v3.0.1 version and metadata exports', () => {
+  assert.strictEqual(VERSION, '3.0.1');
   assert.strictEqual(typeof enforce, 'function');
   assert.strictEqual(typeof generateEnforcerConfig, 'function');
   assert.strictEqual(typeof guard, 'function');

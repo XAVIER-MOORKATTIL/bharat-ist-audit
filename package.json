@@ -1,6 +1,6 @@
 {
   "name": "bharat-ist-audit",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Zero-dependency CLI and SDK for auditing Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)) timestamp formats, UTC(NPLI) traceability, RRSL/NavIC failover, sovereign timing enforcement, control plane telemetry, and institutional sector profiles.",
   "main": "index.js",
   "types": "index.d.ts",
