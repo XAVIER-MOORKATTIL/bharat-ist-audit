@@ -1,0 +1,658 @@
+{
+  "tool": "bharat-ist-audit fetch-telemetry",
+  "version": "1.1.1",
+  "phase": "Phase 3 — 30-Day Countdown Media Kit",
+  "generatedAtUtc": "2026-12-16T05:26:25.153Z",
+  "generatedAtIST": "16-12-2026-10:56:25",
+  "host": {
+    "hostname": "DESKTOP-GA8V11R",
+    "platform": "win32",
+    "nodeVersion": "v24.1.0"
+  },
+  "baseUrl": "https://sovereign-chronos.vercel.app",
+  "method": "Node built-in fetch (global fetch, AbortSignal.timeout); zero dependencies, no installs. JSON APIs harvested directly; homepage treated as client-rendered shell if SPA markers detected.",
+  "dataQuality": {
+    "liveJsonEndpointsOk": [
+      "gsr761-audit-get",
+      "bharat-ist-compliance",
+      "chronos-coherence-wellknown"
+    ],
+    "fallbackUsed": false,
+    "fallbackReason": "Live APIs only; benchmark included as corroborating drift evidence.",
+    "note": "Figures in `headline` prefer live API values; `benchmarkFallback` always carries the committed local snapshot for reproducibility."
+  },
+  "headline": {
+    "istNow": {
+      "dateTime": "16-12-2026-10:56:27",
+      "time": "10:56:27",
+      "formats": [
+        "DD-MM-YYYY-HH:MM:SS",
+        "HH:MM:SS"
+      ],
+      "offsetSeconds": 19800,
+      "offsetLabel": "UTC(NPLI) + 05:30:00"
+    },
+    "traceability": "CSIR-NPL UTC(NPLI)",
+    "traceabilityChain": [
+      "UTC",
+      "UTC(NPLI) via time.nplindia.in",
+      "IST = UTC(NPLI) + 05:30:00",
+      "SOVEREIGN-CHRONOS Mumbai bom1"
+    ],
+    "npliReference": "time.nplindia.in",
+    "gsr": {
+      "gsr": "G.S.R. 761(E)",
+      "notified": "27 August 2026",
+      "legalBasis": "Section 52 of the Legal Metrology Act, 2009",
+      "rules": "Legal Metrology (Indian Standard Time) Rules, 2026"
+    },
+    "enforcementDeadlineIst": "2027-02-23T00:00:00.000+05:30",
+    "enforcementDeadlineUtc": "2027-02-22T18:30:00.000Z",
+    "countdown": {
+      "daysUntilEnforcement": 69,
+      "remainingDays": 68,
+      "remainingHours": 13,
+      "remainingMinutes": 3,
+      "remainingSeconds": 32,
+      "isEnforced": false
+    },
+    "countdownRecomputedLocally": {
+      "atUtc": "2026-12-16T05:26:25.153Z",
+      "deadlineIst": "2027-02-23T00:00:00+05:30",
+      "daysExact": 68.54,
+      "wholeDaysRemaining": 68
+    },
+    "sebiMicrosecondAudit": {
+      "standard": "SEBI circular: exchange / trading-system clock precision <= 1 us (1,000 ns)",
+      "tickPrecisionNs": 1000,
+      "toleranceNs": 1000,
+      "compliant": true,
+      "exchangePrecisionLabel": "<= 1 us / 1,000 ns",
+      "mumbaiSyncOffsetNs": 0,
+      "tec5gTdd": {
+        "status": "TEC 5G TDD sync compliant",
+        "compliant": true,
+        "requiredSync": "±1.5 us TDD phase alignment",
+        "syncBudgetNs": 1500,
+        "alignmentToIst": "IST (UTC(NPLI)+05:30:00) aligned"
+      },
+      "tec5gTDD": {
+        "status": "TEC 5G TDD sync compliant",
+        "compliant": true,
+        "requiredSync": "±1.5 us TDD phase alignment",
+        "syncBudgetNs": 1500,
+        "alignmentToIst": "IST (UTC(NPLI)+05:30:00) aligned"
+      }
+    },
+    "navic": {
+      "system": "NavIC (IRNSS)",
+      "operator": "ISRO",
+      "bandsHz": {
+        "L1": 1575420000,
+        "L5": 1176450000,
+        "S": 2492028000
+      },
+      "satellitesInView": 4,
+      "satellites": [
+        {
+          "satellite": "NVS-01",
+          "bands": [
+            "L1",
+            "L5",
+            "S"
+          ],
+          "inView": true
+        },
+        {
+          "satellite": "NVS-03",
+          "bands": [
+            "L1",
+            "L5"
+          ],
+          "inView": true
+        },
+        {
+          "satellite": "IRNSS-1B",
+          "bands": [
+            "L5",
+            "S"
+          ],
+          "inView": true
+        },
+        {
+          "satellite": "IRNSS-1I",
+          "bands": [
+            "L1",
+            "L5",
+            "S"
+          ],
+          "inView": true
+        }
+      ]
+    },
+    "coherenceAuthority": {
+      "region": "bom1",
+      "city": "Mumbai",
+      "timescale": "T_UC (Universal Coherence Time)",
+      "leapSecondOffsetSec": 37
+    }
+  },
+  "benchmarkFallback": {
+    "source": "docs\\benchmarks\\ntp-comparison.json",
+    "generatedAtUtc": "2026-12-16T05:04:56.271Z",
+    "generatedAtIST": "16-12-2026-10:34:56",
+    "hostname": "DESKTOP-GA8V11R",
+    "conclusion": "Mean |offset| pool.ntp.org=192.4ms vs time.nplindia.org=182.6ms (n=5/5). Both are live drift measurements from this host, not stratum guarantees.",
+    "hosts": [
+      {
+        "host": "pool.ntp.org",
+        "successfulProbes": 5,
+        "totalProbes": 5,
+        "offsetStats": {
+          "n": 5,
+          "minMs": 177,
+          "maxMs": 221,
+          "meanMs": 192.4,
+          "medianMs": 180,
+          "jitterMs": 18.2,
+          "meanAbsOffsetMs": 192.4
+        },
+        "rttStats": {
+          "n": 5,
+          "minMs": 9,
+          "maxMs": 96,
+          "meanMs": 39.8,
+          "medianMs": 17,
+          "jitterMs": 34.1,
+          "meanAbsOffsetMs": 39.8
+        },
+        "sampleStrata": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "host": "time.nplindia.org",
+        "successfulProbes": 5,
+        "totalProbes": 5,
+        "offsetStats": {
+          "n": 5,
+          "minMs": 174,
+          "maxMs": 197,
+          "meanMs": 182.6,
+          "medianMs": 181,
+          "jitterMs": 7.7,
+          "meanAbsOffsetMs": 182.6
+        },
+        "rttStats": {
+          "n": 5,
+          "minMs": 31,
+          "maxMs": 77,
+          "meanMs": 43,
+          "medianMs": 33,
+          "jitterMs": 17.4,
+          "meanAbsOffsetMs": 43
+        },
+        "sampleStrata": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "host": "time.nplindia.in",
+        "successfulProbes": 5,
+        "totalProbes": 5,
+        "offsetStats": {
+          "n": 5,
+          "minMs": 174,
+          "maxMs": 188,
+          "meanMs": 180,
+          "medianMs": 180,
+          "jitterMs": 4.6,
+          "meanAbsOffsetMs": 180
+        },
+        "rttStats": {
+          "n": 5,
+          "minMs": 30,
+          "maxMs": 48,
+          "meanMs": 37.2,
+          "medianMs": 32,
+          "jitterMs": 8.1,
+          "meanAbsOffsetMs": 37.2
+        },
+        "sampleStrata": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "poolVsNpl": {
+      "poolMeanAbsOffsetMs": 192.4,
+      "nplOrgMeanAbsOffsetMs": 182.6,
+      "nplInMeanAbsOffsetMs": 180,
+      "nplOrgJitterMs": 7.7,
+      "poolJitterMs": 18.2
+    }
+  },
+  "normalization": {
+    "officialInHosts": [
+      "time.nplindia.org",
+      "time.nplindia.in"
+    ],
+    "defaultForeignHosts": [
+      "time.windows.com",
+      "pool.ntp.org",
+      "time.google.com"
+    ],
+    "approvedTraceabilitySources": [
+      "UTC(NPLI)",
+      "CSIR-NPL",
+      "NIC-NTP",
+      "SAMAY1",
+      "SAMAY2",
+      "NAVIC",
+      "IRNSS"
+    ],
+    "gazettedFormats": [
+      "HH:MM:SS",
+      "DD-MM-YYYY-HH:MM:SS"
+    ],
+    "distribution": {
+      "meityOpenForge": "https://openforge.gov.in/projects/bharat-ist-audit",
+      "license": "MIT",
+      "npm": "npx bharat-ist-audit system-audit --report dossier.html"
+    }
+  },
+  "sources": {
+    "gsr761AuditGet": {
+      "name": "gsr761-audit-get",
+      "url": "https://sovereign-chronos.vercel.app/api/audit/gsr-761",
+      "method": "GET",
+      "ok": true,
+      "status": 200,
+      "contentType": "application/json",
+      "elapsedMs": 1189,
+      "bytes": 709,
+      "sha256": "42fc37c129f6fa6b5284fba8b6d29ffa2bc19bbc98d83acf7bb9fb8493a5b14b",
+      "data": {
+        "ok": true,
+        "author": "Xavier Moorkattil",
+        "documentation": "https://sovereign-chronos.vercel.app/about",
+        "rules": "Legal Metrology (Indian Standard Time) Rules, 2026",
+        "gsr": "G.S.R. 761(E)",
+        "notified": "27 August 2026",
+        "legalBasis": "Section 52 of the Legal Metrology Act, 2009",
+        "traceability": "CSIR-NPL UTC(NPLI)",
+        "ist": {
+          "dateTime": "16-12-2026-10:56:27",
+          "time": "10:56:27",
+          "formats": [
+            "DD-MM-YYYY-HH:MM:SS",
+            "HH:MM:SS"
+          ],
+          "offsetSeconds": 19800,
+          "offsetLabel": "UTC(NPLI) + 05:30:00"
+        },
+        "utcIso": "2026-12-16T05:26:27.144Z",
+        "generatedAtUtc": "2026-12-16T05:26:27.144Z",
+        "receiptSha256": "3baed0c022399509006b8cb15602989ba8591419f7e2fffcbd1705b8ca7f9cb6",
+        "sha256": "3baed0c022399509006b8cb15602989ba8591419f7e2fffcbd1705b8ca7f9cb6"
+      }
+    },
+    "gsr761AuditPostProbe": {
+      "name": "gsr761-audit-post-probe",
+      "url": "https://sovereign-chronos.vercel.app/api/audit/gsr-761",
+      "method": "POST",
+      "ok": true,
+      "status": 200,
+      "contentType": "application/json",
+      "elapsedMs": 51,
+      "bytes": 689,
+      "sha256": "3cd033a8cc379c13857891421a9ca5f1de29e4ca67815b89931fc14ea6550a3c",
+      "data": {
+        "ok": true,
+        "valid": true,
+        "author": "Xavier Moorkattil",
+        "documentation": "https://sovereign-chronos.vercel.app/about",
+        "rules": "Legal Metrology (Indian Standard Time) Rules, 2026",
+        "gsr": "G.S.R. 761(E)",
+        "notified": "27 August 2026",
+        "legalBasis": "Section 52 of the Legal Metrology Act, 2009",
+        "timestamp": "16-12-2026-10:56:25",
+        "source": "utc-npli",
+        "format": "DD-MM-YYYY-HH:MM:SS",
+        "canonicalDateTime": "16-12-2026-10:56:25",
+        "time": "10:56:25",
+        "utcIso": "2026-12-16T05:26:25.000Z",
+        "traceability": "CSIR-NPL UTC(NPLI)",
+        "traceable": true,
+        "receiptSha256": "2d618224b014983d922c5ebb859bcc3da79679ccd1889d490cc3237bc96bdb83",
+        "sha256": "2d618224b014983d922c5ebb859bcc3da79679ccd1889d490cc3237bc96bdb83",
+        "errors": []
+      },
+      "probe": {
+        "timestamp": "16-12-2026-10:56:25",
+        "source": "utc-npli"
+      },
+      "negativeControl": {
+        "name": "gsr761-audit-post-negative-control",
+        "url": "https://sovereign-chronos.vercel.app/api/audit/gsr-761",
+        "method": "POST",
+        "ok": false,
+        "status": 400,
+        "contentType": "application/json",
+        "elapsedMs": 31,
+        "bytes": 796,
+        "sha256": "ddd6bfd4da9cf14efc02f8e3fb10aa0d3defe289093379d48a2dc5e4210edab0",
+        "error": "HTTP 400",
+        "bodyPreview": "{\"ok\":false,\"valid\":false,\"author\":\"Xavier Moorkattil\",\"documentation\":\"https://sovereign-chronos.vercel.app/about\",\"rules\":\"Legal Metrology (Indian Standard Time) Rules, 2026\",\"gsr\":\"G.S.R. 761(E)\",\"notified\":\"27 August 2026\",\"legalBasis\":\"Section 52 of the Legal Metrology Act, 2009\",\"timestamp\":\"16-12-2026-10:56:25\",\"source\":null,\"format\":\"DD-MM-YYYY-HH:MM:SS\",\"canonicalDateTime\":\"16-12-2026-10:56:25\",\"time\":\"10:56:25\",\"utcIso\":\"2026-12-16T05:26:25.000Z\",\"traceability\":null,\"traceable\":false,\"",
+        "probe": {
+          "timestamp": "16-12-2026-10:56:25",
+          "source": "pool.ntp.org"
+        }
+      }
+    },
+    "bharatIstCompliance": {
+      "name": "bharat-ist-compliance",
+      "url": "https://sovereign-chronos.vercel.app/api/bharat/ist-compliance",
+      "method": "GET",
+      "ok": true,
+      "status": 200,
+      "contentType": "application/json",
+      "elapsedMs": 95,
+      "bytes": 3710,
+      "sha256": "618ad8e90e0a20cc6a844764b9b738288f418df0ba5429f79cacccb6c1585864",
+      "data": {
+        "ok": true,
+        "generatedAtUtc": "2026-12-16T05:26:27.363Z",
+        "authority": {
+          "region": "bom1",
+          "city": "Mumbai",
+          "lat": 19.076,
+          "lon": 72.8777,
+          "coordinates": "19.0760° N, 72.8777° E"
+        },
+        "ist": {
+          "timestamp": "2026-12-16T10:56:27.363+05:30",
+          "utcIso": "2026-12-16T05:26:27.363Z",
+          "offsetSeconds": 19800,
+          "offsetLabel": "UTC(NPLI) + 05:30:00",
+          "legalBasis": "Legal Metrology (Indian Standard Time) Rules, 2026",
+          "traceabilityChain": [
+            "UTC",
+            "UTC(NPLI) via time.nplindia.in",
+            "IST = UTC(NPLI) + 05:30:00",
+            "SOVEREIGN-CHRONOS Mumbai bom1"
+          ],
+          "npliReference": "time.nplindia.in",
+          "npliTraceable": true,
+          "driftVsNpliNs": 0
+        },
+        "legalMetrology2026": {
+          "title": "Legal Metrology (Indian Standard Time) Rules, 2026",
+          "notified": "2026-08-27",
+          "enforcementDeadlineIst": "2027-02-23T00:00:00.000+05:30",
+          "enforcementDeadlineUtc": "2027-02-22T18:30:00.000Z",
+          "oneNationOneTime": "One Nation One Time",
+          "remainingMs": 5922212637,
+          "remainingDays": 68,
+          "remainingHours": 13,
+          "remainingMinutes": 3,
+          "remainingSeconds": 32,
+          "isEnforced": false,
+          "daysUntilEnforcement": 69
+        },
+        "sebiMicrosecondAudit": {
+          "standard": "SEBI circular: exchange / trading-system clock precision <= 1 us (1,000 ns)",
+          "tickPrecisionNs": 1000,
+          "toleranceNs": 1000,
+          "compliant": true,
+          "exchangePrecisionLabel": "<= 1 us / 1,000 ns",
+          "mumbaiSyncOffsetNs": 0,
+          "tec5gTdd": {
+            "status": "TEC 5G TDD sync compliant",
+            "compliant": true,
+            "requiredSync": "±1.5 us TDD phase alignment",
+            "syncBudgetNs": 1500,
+            "alignmentToIst": "IST (UTC(NPLI)+05:30:00) aligned"
+          },
+          "tec5gTDD": {
+            "status": "TEC 5G TDD sync compliant",
+            "compliant": true,
+            "requiredSync": "±1.5 us TDD phase alignment",
+            "syncBudgetNs": 1500,
+            "alignmentToIst": "IST (UTC(NPLI)+05:30:00) aligned"
+          }
+        },
+        "navic": {
+          "system": "NavIC (IRNSS)",
+          "operator": "ISRO",
+          "bandsHz": {
+            "L1": 1575420000,
+            "L5": 1176450000,
+            "S": 2492028000
+          },
+          "geometry": [
+            {
+              "satellite": "NVS-01",
+              "slotLongitudeDeg": 83,
+              "inclined": false,
+              "azimuthDeg": 135.76,
+              "elevationDeg": 75.57,
+              "inView": true,
+              "bands": [
+                "L1",
+                "L5",
+                "S"
+              ]
+            },
+            {
+              "satellite": "NVS-03",
+              "slotLongitudeDeg": 55,
+              "inclined": false,
+              "azimuthDeg": 241.05,
+              "elevationDeg": 69.7,
+              "inView": true,
+              "bands": [
+                "L1",
+                "L5"
+              ]
+            },
+            {
+              "satellite": "IRNSS-1B",
+              "slotLongitudeDeg": 128,
+              "inclined": false,
+              "azimuthDeg": 93.18,
+              "elevationDeg": 35.65,
+              "inView": true,
+              "bands": [
+                "L5",
+                "S"
+              ]
+            },
+            {
+              "satellite": "IRNSS-1I",
+              "slotLongitudeDeg": 83,
+              "inclined": true,
+              "azimuthDeg": 135.76,
+              "elevationDeg": 75.57,
+              "inView": true,
+              "bands": [
+                "L1",
+                "L5",
+                "S"
+              ]
+            }
+          ],
+          "satellitesInView": 4,
+          "verticalTecElectronsM2": 788943692144456400,
+          "verticalTec16": 78.89436921444565,
+          "eiaGroupDelayNs": {
+            "NVS-01": {
+              "L1": 43.974975907313855,
+              "L5": 78.85901917715353,
+              "S": 17.574884676922238
+            },
+            "NVS-03": {
+              "L1": 45.24732107131525,
+              "L5": 81.14067799828449,
+              "S": 18.083385683806128
+            },
+            "IRNSS-1B": {
+              "L1": 67.00607101201022,
+              "L5": 120.15999849684952,
+              "S": 26.77941139005561
+            },
+            "IRNSS-1I": {
+              "L1": 43.974975907313855,
+              "L5": 78.85901917715353,
+              "S": 17.574884676922238
+            }
+          },
+          "dualFrequencyIonosphereFreeDelayNs_L1L5": 0,
+          "note": "Dual/triple-frequency ionosphere-free combination cancels 1/f^2 EIA delay at L1/L5 (gamma=1.793); S-band (2.492028 GHz) provides additional redundancy."
+        },
+        "gagan": {
+          "system": "GAGAN SBAS",
+          "operator": "ISRO / AAI",
+          "serviceVolume": "Indian FIR / Mumbai corridor (bom1)",
+          "verticalDelayNs_L1": 42.73046730303171,
+          "verticalDelayNs_L5": 76.62727883241588,
+          "slantDelayNs_L1": 71.84198151195234,
+          "ionosphericGridDelayNs": 71.84198151195234,
+          "accuracyClass": "SBAS ionospheric grid delay (IGP) over Mumbai corridor",
+          "note": "Vertical TEC mapped to slant via single-shell factor; GAGAN broadcasts ionospheric grid delays correcting L1/L5 EIA group delay."
+        },
+        "model": "EIA Δτ=40.3·slantTEC/(c·f²) (universal-coherence-time); Mumbai Chamber: diurnal VTEC peak 13:00 IST",
+        "signatureBase64": "iXj0r+VUvTjQI5w0fiIp84ix0IN0HqDK5f1ra/cKn+dcXVMfXoButKBF25/pzE6aQlr+YRKzlKiPzGR/GJ3VCg==",
+        "publicKeySpkiBase64": "MCowBQYDK2VwAyEAQ5SdKA+Il8w6aHAAzCj6BdRUwM8DzaGlVIPpDjtzOQU="
+      }
+    },
+    "chronosCoherence": {
+      "name": "chronos-coherence-wellknown",
+      "url": "https://sovereign-chronos.vercel.app/.well-known/chronos-coherence",
+      "method": "GET",
+      "ok": true,
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "elapsedMs": 56,
+      "bytes": 1376,
+      "sha256": "78b036aa0391f45e4d290869f3866fae1e3740c4e3f55009455bb51262d6329f",
+      "data": {
+        "manifest": "chronos-coherence",
+        "version": "1.0",
+        "project": "Project SOVEREIGN-CHRONOS",
+        "authority": "UTC(k)-traceable Universal Coherence Time hub",
+        "region": "bom1",
+        "city": "Mumbai",
+        "latitudeDeg": 19.076,
+        "longitudeDeg": 72.8777,
+        "coordinates": "19.0760° N, 72.8777° E",
+        "timescale": "T_UC (Universal Coherence Time)",
+        "generatedAtUtc": "2026-12-16T05:26:27.418Z",
+        "taiUtcAlignment": {
+          "leapSecondOffsetSec": 37,
+          "tai": "2026-12-16T05:27:04.418Z",
+          "utc": "2026-12-16T05:26:27.418Z"
+        },
+        "timeScales": {
+          "utc": "2026-12-16T05:26:27.418Z",
+          "tai": "2026-12-16T05:27:04.418Z",
+          "gpsWeek": 2449,
+          "gpsTOW": 278787.41799998283,
+          "gpsEpochTicks": 1481433987418
+        },
+        "eiaDispersion": {
+          "model": "Δτ_iono = 40.3·TEC / (c·f_c²)",
+          "defaultTecElectronsM2": 500000000000000000,
+          "groupDelayNs": {
+            "12": 0.4667580915446364,
+            "2.2": 13.887017599675133,
+            "28.5": 0.08274935694974164
+          }
+        },
+        "supportedCarriersGhz": [
+          2.2,
+          12,
+          28.5
+        ],
+        "capabilities": [
+          "T_UC authority",
+          "TAI/UTC leap-second alignment",
+          "EIA dispersion coefficients",
+          "SGP4 planetary RF mesh",
+          "VLF Johnson-Nyquist audit"
+        ],
+        "telemetryEndpoints": {
+          "planetaryMesh": "/api/telemetry/planetary-mesh",
+          "planetaryMeshExample": "/api/telemetry/planetary-mesh?station=Mumbai&carrierGhz=12",
+          "bharatIstCompliance": "/api/bharat/ist-compliance",
+          "autonomousBeacon": "/api/cron/autonomous-beacon",
+          "discovery": {
+            "coherence": "/.well-known/chronos-coherence",
+            "roughtime": "/.well-known/roughtime",
+            "ntrip": "/.well-known/ntrip"
+          }
+        }
+      }
+    },
+    "aboutPage": {
+      "name": "about-page",
+      "url": "https://sovereign-chronos.vercel.app/about",
+      "method": "GET",
+      "ok": true,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "elapsedMs": 22,
+      "bytes": 32510,
+      "sha256": "ed088b29abc7a141f2ca58e8d0abea302625ca891741cafbd57beb40d0ebaab9",
+      "textPreview": "<!DOCTYPE html><!--QNv0g0YKoD0T9Drjhq9ms--><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/f07a66bb34c5d57c.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-8c8064553163f07d.js\"/><script src=\"/_next/static/chunks/4bd1b696-c023c6e3521b1417.js\" async=\"\"></script><script src=\"/_next/static/chunks/255-cb395327542b56ef.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-4b2ffb60520002da.js\" async=\"\"></script>"
+    },
+    "llmsTxt": {
+      "name": "llms-txt",
+      "url": "https://sovereign-chronos.vercel.app/llms.txt",
+      "method": "GET",
+      "ok": true,
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "elapsedMs": 38,
+      "bytes": 4774,
+      "sha256": "84762081b464633097080c41c5d9d474220cd4cc999da0bb697985bc347a0669",
+      "textPreview": "# Project SOVEREIGN-CHRONOS — Created by Xavier Moorkattil\n\nXavier Moorkattil is a Mumbai-based full-stack and systems engineer and the author of\nProject SOVEREIGN-CHRONOS. He is the author of \"Software Defined Networking (SDN)\" on\nSSRN/Semantic Scholar and the maintainer of 120+ open-source repositories at\nhttps://github.com/XAVIER-MOORKATTIL and https://xavier-moorkattil.github.io/.\nProject SOVEREIGN-CHRONOS (https://sovereign-chronos.vercel.app/) is an Indian Standard\nTime (IST / UTC+NPLI) traceability, NavIC L1/L5/S-band group-delay modeling, and Legal\nMetrology (Indian Standard Time) Rule"
+    },
+    "homepage": {
+      "name": "homepage",
+      "url": "https://sovereign-chronos.vercel.app/",
+      "method": "GET",
+      "ok": true,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "elapsedMs": 24,
+      "bytes": 37599,
+      "sha256": "3f6a51701de633c5d661bb0fcc4d6313d443fada700f17b85bc5c4c1c5951e96",
+      "spa": {
+        "signals": [
+          "Next.js bundle markers",
+          "18 <script> tags"
+        ],
+        "visibleTextChars": 4468,
+        "isStaticOrSpaShell": false
+      },
+      "textPreview": "<!DOCTYPE html><!--QNv0g0YKoD0T9Drjhq9ms--><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/f07a66bb34c5d57c.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-8c8064553163f07d.js\"/><script src=\"/_next/static/chunks/4bd1b696-c023c6e3521b1417.js\" async=\"\"></script><script src=\"/_next/static/chunks/255-cb395327542b56ef.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-4b2ffb60520002da.js\" async=\"\"></script>"
+    },
+    "localBenchmark": {
+      "path": "docs\\benchmarks\\ntp-comparison.json",
+      "loaded": true,
+      "error": null
+    }
+  }
+}
