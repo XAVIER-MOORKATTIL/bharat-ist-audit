@@ -1,0 +1,185 @@
+{
+  "tool": "bharat-ist-audit benchmark-ntp",
+  "version": "1.1.1",
+  "generatedAtUtc": "2026-12-16T05:04:56.271Z",
+  "generatedAtIST": "16-12-2026-10:34:56",
+  "hostname": "DESKTOP-GA8V11R",
+  "platform": "win32",
+  "nodeVersion": "v24.1.0",
+  "samplesPerHost": 5,
+  "timeoutMs": 3000,
+  "targets": [
+    "pool.ntp.org",
+    "time.nplindia.org",
+    "time.nplindia.in"
+  ],
+  "methodology": "UDP NTP port 123 via lib probeNtpUdp (offset theta=((t2-t1)+(t3-t4))/2); HTTPS Date header fallback when UDP fails. 250ms between samples. Offset is server-minus-local; jitter here is stddev of offset samples, not RFC 5905 root dispersion.",
+  "results": [
+    {
+      "host": "pool.ntp.org",
+      "samples": [
+        {
+          "offsetMs": 221,
+          "roundTripMs": 96,
+          "stratum": 2,
+          "serverTime": "2026-12-16T05:04:56.662Z"
+        },
+        {
+          "offsetMs": 207,
+          "roundTripMs": 63,
+          "stratum": 2,
+          "serverTime": "2026-12-16T05:04:57.016Z"
+        },
+        {
+          "offsetMs": 180,
+          "roundTripMs": 9,
+          "stratum": 2,
+          "serverTime": "2026-12-16T05:04:57.279Z"
+        },
+        {
+          "offsetMs": 177,
+          "roundTripMs": 14,
+          "stratum": 2,
+          "serverTime": "2026-12-16T05:04:57.548Z"
+        },
+        {
+          "offsetMs": 177,
+          "roundTripMs": 17,
+          "stratum": 2,
+          "serverTime": "2026-12-16T05:04:57.816Z"
+        }
+      ],
+      "offsetStats": {
+        "n": 5,
+        "minMs": 177,
+        "maxMs": 221,
+        "meanMs": 192.4,
+        "medianMs": 180,
+        "jitterMs": 18.2,
+        "meanAbsOffsetMs": 192.4
+      },
+      "rttStats": {
+        "n": 5,
+        "minMs": 9,
+        "maxMs": 96,
+        "meanMs": 39.8,
+        "medianMs": 17,
+        "jitterMs": 34.1,
+        "meanAbsOffsetMs": 39.8
+      },
+      "successfulProbes": 5,
+      "totalProbes": 5
+    },
+    {
+      "host": "time.nplindia.org",
+      "samples": [
+        {
+          "offsetMs": 197,
+          "roundTripMs": 77,
+          "stratum": 1,
+          "serverTime": "2026-12-16T05:04:57.892Z"
+        },
+        {
+          "offsetMs": 180,
+          "roundTripMs": 33,
+          "stratum": 1,
+          "serverTime": "2026-12-16T05:04:58.189Z"
+        },
+        {
+          "offsetMs": 181,
+          "roundTripMs": 31,
+          "stratum": 1,
+          "serverTime": "2026-12-16T05:04:58.485Z"
+        },
+        {
+          "offsetMs": 181,
+          "roundTripMs": 32,
+          "stratum": 1,
+          "serverTime": "2026-12-16T05:04:58.782Z"
+        },
+        {
+          "offsetMs": 174,
+          "roundTripMs": 42,
+          "stratum": 1,
+          "serverTime": "2026-12-16T05:04:59.064Z"
+        }
+      ],
+      "offsetStats": {
+        "n": 5,
+        "minMs": 174,
+        "maxMs": 197,
+        "meanMs": 182.6,
+        "medianMs": 181,
+        "jitterMs": 7.7,
+        "meanAbsOffsetMs": 182.6
+      },
+      "rttStats": {
+        "n": 5,
+        "minMs": 31,
+        "maxMs": 77,
+        "meanMs": 43,
+        "medianMs": 33,
+        "jitterMs": 17.4,
+        "meanAbsOffsetMs": 43
+      },
+      "successfulProbes": 5,
+      "totalProbes": 5
+    },
+    {
+      "host": "time.nplindia.in",
+      "samples": [
+        {
+          "offsetMs": 188,
+          "roundTripMs": 48,
+          "stratum": 1,
+          "serverTime": "2026-12-16T05:04:59.125Z"
+        },
+        {
+          "offsetMs": 174,
+          "roundTripMs": 46,
+          "stratum": 1,
+          "serverTime": "2026-12-16T05:04:59.415Z"
+        },
+        {
+          "offsetMs": 180,
+          "roundTripMs": 32,
+          "stratum": 1,
+          "serverTime": "2026-12-16T05:04:59.715Z"
+        },
+        {
+          "offsetMs": 178,
+          "roundTripMs": 30,
+          "stratum": 1,
+          "serverTime": "2026-12-16T05:04:59.995Z"
+        },
+        {
+          "offsetMs": 180,
+          "roundTripMs": 30,
+          "stratum": 1,
+          "serverTime": "2026-12-16T05:05:00.282Z"
+        }
+      ],
+      "offsetStats": {
+        "n": 5,
+        "minMs": 174,
+        "maxMs": 188,
+        "meanMs": 180,
+        "medianMs": 180,
+        "jitterMs": 4.6,
+        "meanAbsOffsetMs": 180
+      },
+      "rttStats": {
+        "n": 5,
+        "minMs": 30,
+        "maxMs": 48,
+        "meanMs": 37.2,
+        "medianMs": 32,
+        "jitterMs": 8.1,
+        "meanAbsOffsetMs": 37.2
+      },
+      "successfulProbes": 5,
+      "totalProbes": 5
+    }
+  ],
+  "conclusion": "Mean |offset| pool.ntp.org=192.4ms vs time.nplindia.org=182.6ms (n=5/5). Both are live drift measurements from this host, not stratum guarantees."
+}
