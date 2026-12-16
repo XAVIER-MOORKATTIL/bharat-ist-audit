@@ -65,11 +65,15 @@ jobs:
           # tarball using only what ubi9 already ships (curl, tar,
           # gzip are in the base image; xz is NOT, hence .tar.gz).
           # Then verify the toolchain actually works before testing.
+          echo "== downloading Node 22.14.0 tarball =="
           curl -fsSL https://nodejs.org/dist/v22.14.0/node-v22.14.0-linux-x64.tar.gz -o /tmp/node.tar.gz
+          echo "== extracting =="
           tar -xzf /tmp/node.tar.gz -C /usr/local --strip-components=1
           hash -r
+          echo "== toolchain versions =="
           node --version && npm --version
-          npmibility="$(mktemp -d)"; echo 'test("smoke",()=>{})' > "$npmibility/smoke.test.js"
+          echo "== smoke-testing node test runner =="
+          npmibility="$(mktemp -d)"; printf '%s\n' 'const {test}=require("node:test");const assert=require("node:assert/strict");test("smoke",()=>{assert.equal(1+1,2)});' > "$npmibility/smoke.test.js"
           (cd "$npmibility" && node --test --test-concurrency=1 smoke.test.js)
       - name: Run full test suite inside UBI9 container
         shell: bash
