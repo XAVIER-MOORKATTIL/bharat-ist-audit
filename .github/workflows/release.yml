@@ -6,6 +6,10 @@ on:
       - 'v*'
 
 permissions:
+  # contents: read for the tagged-source checkout provenance attests
+  # to; contents: write to create the Release + attach the SBOM;
+  # id-token: write is required by `npm publish --provenance`
+  # (Sigstore OIDC attestation).
   contents: write
   id-token: write
 
@@ -17,26 +21,45 @@ jobs:
       upload_url: ${{ steps.create_release.outputs.upload_url }}
     steps:
       - uses: actions/checkout@v4
+      # No `cache: 'npm'`: zero-dependency package, no lockfile to key on.
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           registry-url: 'https://registry.npmjs.org'
-      - name: Install (zero runtime deps)
-        run: npm ci --ignore-scripts
+      # Was `npm ci --ignore-scripts`, which hard-fails without a
+      # lockfile ("npm ci can only install packages when your
+      # package.json and package-lock.json are in sync") — that is
+      # what killed Release #1 in ~1s. `npm install --ignore-scripts`
+      # is a no-op for a zero-dep package and creates the
+      # node_modules/package-lock state the SBOM tool inspects.
+      - name: Install (zero runtime deps, no lockfile)
+        run: npm install --ignore-scripts
       - name: Run tests
         run: npm test
+      # Was `npx @cyclonedx/bom ...`: that package (latest 4.1.6)
+      # ships NO bin executable, so npx fails ("could not determine
+      # executable to run" — reproduced locally). The maintained
+      # successor is @cyclonedx/cyclonedx-npm (bin: cyclonedx-npm;
+      # needs Node >=20.18 / npm >=9, satisfied by Node 22 above).
+      # Uppercase JSON: current tool versions expect it verbatim.
       - name: Generate CycloneDX SBOM
         run: |
-          npx @cyclonedx/bom --output-format json --output-file sbom.cdx.json
-          cat sbom.cdx.json
+          npx -y @cyclonedx/cyclonedx-npm@7 --output-format JSON --output-file sbom.cdx.json
+          node -e "const s=require('./sbom.cdx.json'); if(s.bomFormat!=='CycloneDX'||!s.metadata||!s.metadata.component) process.exit(1); console.log('SBOM ok:', s.metadata.component.name+'@'+s.metadata.component.version, 'spec', s.specVersion, 'components', (s.components||[]).length)"
       - name: Create GitHub Release with SBOM
         id: create_release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           name: Release ${{ github.ref_name }}
           files: sbom.cdx.json
           generate_release_notes: true
+      # Provenance preconditions: public GitHub repo, id-token: write
+      # (above), registry-url on setup-node (above), and
+      # package.json `repository.url` matching THIS repo (fixed from
+      # sovereign-chronos to XAVIER-MOORKATTIL/bharat-ist-audit;
+      # a mismatch makes npm reject the attestation source).
+      # `--access public` is required for a first-time publish.
       - name: Publish to npm with provenance attestation
         run: npm publish --provenance --access public
         env:

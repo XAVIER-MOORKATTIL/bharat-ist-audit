@@ -40,7 +40,7 @@
   "homepage": "https://sovereign-chronos.vercel.app/about",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/XAVIER-MOORKATTIL/sovereign-chronos.git"
+    "url": "git+https://github.com/XAVIER-MOORKATTIL/bharat-ist-audit.git"
   },
   "engines": {
     "node": ">=18.0.0"

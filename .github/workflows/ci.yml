@@ -18,6 +18,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      # No `cache: 'npm'`: this is a zero-dependency package with no
+      # package-lock.json, so the setup-node cache has no lockfile to
+      # hash. No install step either — `npm test` needs nothing.
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -29,20 +32,36 @@ jobs:
         with:
           name: bharat-dossiers-${{ matrix.os }}
           path: |
+            ${{ runner.temp }}/bharat-report-*.html
             /tmp/bharat-report-*.html
+          if-no-files-found: ignore
           retention-days: 3
 
   test-rhel-container:
     name: RHEL via redhat/ubi9 container
     runs-on: ubuntu-latest
+    # redhat/ubi9 is minimal (no git/Node preinstalled) and
+    # `microdnf install nodejs` resolves to RHEL 9 AppStream's
+    # default Node stream (older than the Node 22 used by every
+    # other job), with a `|| dnf` fallback masking which installer
+    # ran. That made `npm test` fail in UBI9 on every run (CI #1-#5)
+    # while the same suite passed on ubuntu/macos/windows. Fix:
+    # install the pinned official Node 22 tarball (same version as
+    # the host matrix) and fail loudly on any install error.
     container: redhat/ubi9:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Node.js on UBI9
+      - name: Install Node.js 22 on UBI9 (official tarball, pinned)
+        shell: bash
         run: |
-          microdnf install -y nodejs npm || dnf install -y nodejs npm
+          set -euo pipefail
+          microdnf install -y ca-certificates git tar xz procps-ng
+          curl -fsSL https://nodejs.org/dist/v22.14.0/node-v22.14.0-linux-x64.tar.xz -o /tmp/node.tar.xz
+          tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1
+          hash -r
           node --version && npm --version
       - name: Run full test suite inside UBI9 container
+        shell: bash
         run: npm test
 
   docker-smoke-test:
