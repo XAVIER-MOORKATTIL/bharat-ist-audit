@@ -5,7 +5,7 @@ your infra team (read-only, no changes), share the dossier, and — only with
 written permission — publish an **anonymized case study** (see template).
 
 ## Customize before sending
-Replace `[Name]`, `[Company]`, `[YourName]`. Keep it under 150 words.
+Replace `[Name]`, `[Company]`, `Xavier Moorkattil`. Keep it under 150 words.
 One ask only: a 20-min call to run the audit live.
 
 ## Templates

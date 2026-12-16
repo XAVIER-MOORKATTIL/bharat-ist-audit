@@ -12,5 +12,5 @@ We offer a **5-minute read-only pilot** on one server with your team: no
 configuration changes, report shared with you first. Publication, if any, is
 an anonymized case study with prior written approval.
 
-May we schedule a brief call with [Name]'s team? — [YourName]
+May we schedule a brief call with [Name]'s team? — Xavier Moorkattil
 bharat-ist-audit (Project SOVEREIGN-CHRONOS)

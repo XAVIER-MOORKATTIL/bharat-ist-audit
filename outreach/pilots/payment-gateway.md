@@ -13,4 +13,4 @@ your auditors can re-verify in any of Node/Python/Go/Java.
 Pilot = one host, read-only, 5 minutes, report yours to keep. If useful,
 we publish only an anonymized case study with your written OK.
 
-Worth a short call? — [YourName]
+Worth a short call? — Xavier Moorkattil

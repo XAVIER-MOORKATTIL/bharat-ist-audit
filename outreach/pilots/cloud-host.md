@@ -13,4 +13,4 @@ compliance packs. Zero runtime deps; CLI + Python/Go/Java SDKs.
 Pilot offer: pick one region/host, we audit read-only in 5 minutes and you
 keep the report. Anonymized case study only with written permission.
 
-Open to it? — [YourName], bharat-ist-audit
+Open to it? — Xavier Moorkattil, bharat-ist-audit

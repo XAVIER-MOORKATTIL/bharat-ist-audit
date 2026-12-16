@@ -281,7 +281,7 @@ your infra team (read-only, no changes), share the dossier, and — only with
 written permission — publish an **anonymized case study** (see template).
 
 ## Customize before sending
-Replace `[Name]`, `[Company]`, `[YourName]`. Keep it under 150 words.
+Replace `[Name]`, `[Company]`, `Xavier Moorkattil`. Keep it under 150 words.
 One ask only: a 20-min call to run the audit live.
 
 ## Templates
@@ -332,7 +332,7 @@ compliance packs. Zero runtime deps; CLI + Python/Go/Java SDKs.
 Pilot offer: pick one region/host, we audit read-only in 5 minutes and you
 keep the report. Anonymized case study only with written permission.
 
-Open to it? — [YourName], bharat-ist-audit
+Open to it? — Xavier Moorkattil, bharat-ist-audit
 
 ### Source: `outreach/pilots/egovernance.md`
 
@@ -350,7 +350,7 @@ We offer a **5-minute read-only pilot** on one server with your team: no
 configuration changes, report shared with you first. Publication, if any, is
 an anonymized case study with prior written approval.
 
-May we schedule a brief call with [Name]'s team? — [YourName]
+May we schedule a brief call with [Name]'s team? — Xavier Moorkattil
 bharat-ist-audit (Project SOVEREIGN-CHRONOS)
 
 ### Source: `outreach/pilots/fintech-startup.md`
@@ -371,7 +371,7 @@ traceability, which auditors increasingly ask about.
 Open to a read-only 5-min audit on a call this week? No stack changes;
 you keep the report either way.
 
-— [YourName], bharat-ist-audit
+— Xavier Moorkattil, bharat-ist-audit
 github.com/XAVIER-MOORKATTIL/bharat-ist-audit
 
 ### Source: `outreach/pilots/payment-gateway.md`
@@ -391,7 +391,7 @@ your auditors can re-verify in any of Node/Python/Go/Java.
 Pilot = one host, read-only, 5 minutes, report yours to keep. If useful,
 we publish only an anonymized case study with your written OK.
 
-Worth a short call? — [YourName]
+Worth a short call? — Xavier Moorkattil
 
 ---
 

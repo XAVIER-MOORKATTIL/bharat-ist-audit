@@ -14,5 +14,5 @@ traceability, which auditors increasingly ask about.
 Open to a read-only 5-min audit on a call this week? No stack changes;
 you keep the report either way.
 
-— [YourName], bharat-ist-audit
+— Xavier Moorkattil, bharat-ist-audit
 github.com/XAVIER-MOORKATTIL/bharat-ist-audit
