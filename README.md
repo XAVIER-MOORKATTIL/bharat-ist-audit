@@ -2,6 +2,7 @@
 
 Zero-dependency CLI and Node.js SDK for validating **Legal Metrology (Indian Standard Time) Rules, 2026 (`G.S.R. 761(E)`)** timestamp formats (`HH:MM:SS` and `DD-MM-YYYY-HH:MM:SS`) and `UTC(NPLI)` traceability receipts.
 
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25298045.svg)](https://doi.org/10.5281/zenodo.25298045)
 [![CI Matrix](https://github.com/XAVIER-MOORKATTIL/sovereign-chronos/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/XAVIER-MOORKATTIL/sovereign-chronos/actions/workflows/ci.yml)
 [![SBOM (CycloneDX)](https://img.shields.io/badge/SBOM-sbom.cdx.json-brightgreen)](https://github.com/XAVIER-MOORKATTIL/sovereign-chronos/releases)
 [![npm Provenance](https://img.shields.io/badge/npm%20provenance-attested-blue)](https://github.com/XAVIER-MOORKATTIL/sovereign-chronos/releases)

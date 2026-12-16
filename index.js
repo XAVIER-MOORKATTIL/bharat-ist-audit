@@ -103,8 +103,14 @@ const ntpLib = require('./lib/ntp');
 const systemAuditLib = require('./lib/system-audit');
 const reportLib = require('./lib/report');
 const middlewareLib = require('./lib/middleware');
+const attestationLib = require('./lib/attestation');
 const failoverLib = require('./lib/failover');
 const fleetLib = require('./lib/fleet');
+const enforcerLib = require('./lib/enforcer');
+const controlPlaneLib = require('./lib/control-plane');
+const sectorProfilesLib = require('./lib/sector-profiles');
+const hardwarePtpLib = require('./lib/hardware-ptp');
+const navicReceiverLib = require('./lib/navic-receiver');
 
 async function generateReport(options = {}) {
   const audit = options.audit || (await systemAuditLib.runSystemAudit(options));
@@ -163,6 +169,27 @@ module.exports = {
   merkleRoot: fleetLib.merkleRoot,
   canonicalJson: fleetLib.canonical,
   generateFleetReport: fleetLib.generateFleetReport,
-  // v2.1.4 Institutional & Government Adaptation Profile
-  VERSION: '2.1.4'
+  // v3.0.0 Sovereign Timing Enforcement, Control Plane, & Statutory Sector Profiles
+  enforce: enforcerLib.enforce,
+  generateEnforcerConfig: enforcerLib.generateEnforcerConfig,
+  guard: enforcerLib.guard,
+  SOVEREIGN_SERVERS: enforcerLib.SOVEREIGN_SERVERS,
+  serve: controlPlaneLib.serve,
+  createControlPlaneServer: controlPlaneLib.createControlPlaneServer,
+  renderControlPlaneHtml: controlPlaneLib.renderControlPlaneHtml,
+  renderPrometheusMetrics: controlPlaneLib.renderPrometheusMetrics,
+  TARGET_DATE: controlPlaneLib.TARGET_DATE,
+  SECTOR_CONFIGS: sectorProfilesLib.SECTOR_CONFIGS,
+  evaluateSectorCompliance: sectorProfilesLib.evaluateSectorCompliance,
+  auditSector: sectorProfilesLib.auditSector,
+  auditHardwarePtp: hardwarePtpLib.auditHardwarePtp,
+  auditNavicReceiver: navicReceiverLib.auditNavicReceiver,
+  generateAttestationKeyPair: attestationLib.generateAttestationKeyPair,
+  signAuditBundle: attestationLib.signAuditBundle,
+  verifyAuditBundle: attestationLib.verifyAuditBundle,
+  createLedgerEntry: attestationLib.createLedgerEntry,
+  computeLedgerEntryHash: attestationLib.computeLedgerEntryHash,
+  canonicalStringify: attestationLib.canonicalStringify,
+  // v3.0.0 Version Bump
+  VERSION: '3.0.0'
 };

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-const { formatIST, auditRecord, runSystemAudit, generateReport, collectFleetAudit, generateFleetReport, loadTargetsFile } = require('../index');
+const attestationLib = require('../lib/attestation');
+const { formatIST, auditRecord, runSystemAudit, generateReport, collectFleetAudit, generateFleetReport, loadTargetsFile, auditHardwarePtp, auditNavicReceiver, auditSector, enforce, guard, serve, generateAttestationKeyPair, createLedgerEntry } = require('../index');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -45,6 +46,87 @@ if (command === 'now') {
       fs.writeSync(1, JSON.stringify({ audit }, null, 2) + '\n');
       process.exitCode = audit.foreignSyncDetected ? 1 : 0; return;
     } catch (e) { console.error('system-audit failed: ' + e.message); process.exitCode = 2; return; }
+  })();
+} else if (command === 'hardware-audit') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const ifaceIdx = rest.indexOf('--iface');
+      const iface = ifaceIdx >= 0 && rest[ifaceIdx + 1] ? rest[ifaceIdx + 1] : 'eth0';
+      const res = await auditHardwarePtp({ iface });
+      fs.writeSync(1, JSON.stringify(res, null, 2) + '\n');
+      process.exitCode = 0;
+    } catch (e) { console.error('hardware-audit failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'sector-audit') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const profile = rest.find(a => !a.startsWith('--')) || 'govt-general';
+      const noNetwork = rest.includes('--no-network');
+      const res = await auditSector(profile, { noNetwork });
+      fs.writeSync(1, JSON.stringify(res, null, 2) + '\n');
+      process.exitCode = res.verdict === 'FAIL' ? 1 : 0;
+    } catch (e) { console.error('sector-audit failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'enforce') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const apply = rest.includes('--apply');
+      const daemonIdx = rest.indexOf('--daemon');
+      const daemon = daemonIdx >= 0 && rest[daemonIdx + 1] ? rest[daemonIdx + 1] : 'chrony';
+      const res = enforce({ daemon, apply, dryRun: !apply });
+      fs.writeSync(1, JSON.stringify(res, null, 2) + '\n');
+      process.exitCode = 0;
+    } catch (e) { console.error('enforce failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'guard') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const curIdx = rest.indexOf('--current');
+      const currentOffsetMs = curIdx >= 0 && rest[curIdx + 1] ? Number(rest[curIdx + 1]) : 2.5;
+      const prevIdx = rest.indexOf('--previous');
+      const previousOffsetMs = prevIdx >= 0 && rest[prevIdx + 1] ? Number(rest[prevIdx + 1]) : 2.0;
+      const stratIdx = rest.indexOf('--stratum');
+      const stratum = stratIdx >= 0 && rest[stratIdx + 1] ? Number(rest[stratIdx + 1]) : 1;
+      const res = guard({ currentOffsetMs, previousOffsetMs, stratum });
+      fs.writeSync(1, JSON.stringify(res, null, 2) + '\n');
+      process.exitCode = res.secure ? 0 : 1;
+    } catch (e) { console.error('guard failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'serve') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const portIdx = rest.indexOf('--port');
+      const port = portIdx >= 0 && rest[portIdx + 1] ? Number(rest[portIdx + 1]) : 9761;
+      await serve({ port });
+    } catch (e) { console.error('serve failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'keygen') {
+  (async () => {
+    try {
+      const keys = generateAttestationKeyPair();
+      fs.writeSync(1, JSON.stringify(keys, null, 2) + '\n');
+      process.exitCode = 0;
+    } catch (e) { console.error('keygen failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'verify-ledger') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const entryFile = rest[1] || rest[0];
+      if (!entryFile) {
+        throw new Error('Usage: bharat-ist-audit verify-ledger <entry.json>');
+      }
+      const raw = fs.readFileSync(entryFile, 'utf8');
+      const entry = JSON.parse(raw);
+      const validHash = entry.hash === attestationLib.computeLedgerEntryHash({ index: entry.index, timestamp: entry.timestamp, prevHash: entry.prevHash, record: entry.record });
+      fs.writeSync(1, JSON.stringify({ valid: validHash, entry }, null, 2) + '\n');
+      process.exitCode = validHash ? 0 : 1;
+    } catch (e) { console.error('verify-ledger failed: ' + e.message); process.exitCode = 2; }
   })();
 } else if (command === 'fleet-audit') {
   (async () => {
