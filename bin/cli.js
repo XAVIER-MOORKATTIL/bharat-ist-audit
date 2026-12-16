@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-const { formatIST, auditRecord, runSystemAudit, generateReport } = require('../index');
+const { formatIST, auditRecord, runSystemAudit, generateReport, collectFleetAudit, generateFleetReport, loadTargetsFile } = require('../index');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -43,9 +43,36 @@ if (command === 'now') {
       process.exitCode = audit.foreignSyncDetected ? 1 : 0; return;
     } catch (e) { console.error('system-audit failed: ' + e.message); process.exitCode = 2; return; }
   })();
+} else if (command === 'fleet-audit') {
+  (async () => {
+    const rest = args.slice(1);
+    const val = (flag) => { const i = rest.indexOf(flag); return i >= 0 && rest[i+1] ? rest[i+1] : null; };
+    const targetsFile = val('--targets');
+    const reportFile = val('--report') || val('--output');
+    const timeoutMs = Number(val('--timeout')) || 5000;
+    const noNetwork = rest.includes('--no-network');
+    try {
+      let targets = [], baseDir = process.cwd();
+      if (targetsFile) { const loaded = loadTargetsFile(targetsFile); targets = loaded.targets; baseDir = loaded.baseDir; }
+      else {
+        const positional = rest.filter(a => !a.startsWith('--') && a !== targetsFile && a !== reportFile);
+        targets = positional.length ? positional : [{ name: 'local', type: 'local' }];
+      }
+      const runLocalAudit = async () => ({ audit: await runSystemAudit({ measure: !noNetwork, timeoutMs }) });
+      const fleet = await collectFleetAudit({ targets, baseDir, runLocalAudit, timeoutMs, formatIST });
+      if (reportFile || rest.includes('--report')) {
+        const r = generateFleetReport({ fleet, formatIST });
+        if (reportFile) { fs.mkdirSync(path.dirname(path.resolve(reportFile)), { recursive: true }); fs.writeFileSync(reportFile, r.html, 'utf8'); }
+        fs.writeSync(1, JSON.stringify({ summary: fleet.summary, results: fleet.results.map(x => ({ target: x.target, type: x.type, summary: x.summary, leafHash: x.leafHash, error: x.error })) }, null, 2) + '\n');
+        if (reportFile) console.error(`\n[bharat-ist-audit] Fleet dossier written to ${reportFile} MASTER_SHA256=${fleet.masterSha256}`);
+      } else {
+        fs.writeSync(1, JSON.stringify({ summary: fleet.summary, results: fleet.results.map(x => ({ target: x.target, type: x.type, summary: x.summary, leafHash: x.leafHash, error: x.error })) }, null, 2) + '\n');
+      }
+      process.exitCode = fleet.summary.foreignSyncCount > 0 ? 1 : (fleet.summary.errorCount === fleet.summary.total && fleet.summary.total > 0 ? 2 : 0);
+      return;
+    } catch (e) { console.error('fleet-audit failed: ' + e.message); process.exitCode = 2; return; }
+  })();
 } else {
-
-
-console.error('Usage:\n  bharat-ist-audit now\n  bharat-ist-audit check <DD-MM-YYYY-HH:MM:SS|HH:MM:SS> [source]');
+console.error('Usage:\n  bharat-ist-audit now\n  bharat-ist-audit check <DD-MM-YYYY-HH:MM:SS|HH:MM:SS> [source]\n  bharat-ist-audit system-audit [--report dossier.html] [--no-network]\n  bharat-ist-audit fleet-audit --targets hosts.json --report fleet-dossier.html');
 process.exitCode = 1;
 }

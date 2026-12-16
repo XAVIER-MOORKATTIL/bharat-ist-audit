@@ -1,0 +1,35 @@
+{
+  "standard": "Legal Metrology (Indian Standard Time) Rules, 2026 — G.S.R. 761(E)",
+  "title": "bharat-ist-audit Public Compliance & Contributor Directory",
+  "version": "2.0.0",
+  "generatedNote": "Source of truth for DIRECTORY.md and directory/index.html. Regenerate with: node scripts/build-directory.js — Edit this JSON (or open a directory-listing issue) and re-run the generator.",
+  "maintainers": [
+    {
+      "name": "Xavier Moorkattil",
+      "role": "author-maintainer",
+      "organization": "Project SOVEREIGN-CHRONOS",
+      "url": "https://xavier-moorkattil.github.io/",
+      "focus": "Core Node.js CLI/SDK, G.S.R. 761(E) dossier, UTC(NPLI) traceability",
+      "verified": true
+    }
+  ],
+  "coMaintainers": [],
+  "securityAuditors": [],
+  "adoptingOrganizations": [
+    {
+      "name": "MeitY OpenForge",
+      "role": "official-distribution",
+      "url": "https://openforge.gov.in/projects/bharat-ist-audit",
+      "note": "Official .gov.in distribution channel for the G.S.R. 761(E) audit standard",
+      "verified": true
+    },
+    {
+      "name": "CSIR-NPL (reference scale)",
+      "role": "reference-authority",
+      "url": "https://sovereign-chronos.vercel.app/about",
+      "note": "UTC(NPLI) / IST reference; RRSLs in Ahmedabad, Bengaluru, Bhubaneswar, Faridabad, Guwahati",
+      "verified": true
+    }
+  ],
+  "listingHowTo": "Open a GitHub issue using .github/ISSUE_TEMPLATE/directory-listing.yml (adopter / auditor / co-maintainer), or add a JSON entry above and run node scripts/build-directory.js."
+}

@@ -36,5 +36,30 @@ export declare function parseW32tmPeers(out: string): ClassifiedPeer[];
 export declare function parseChronycSources(out: string): ClassifiedPeer[];
 export declare function parseNtpqPeers(out: string): ClassifiedPeer[];
 export declare function parseTimedatectl(out: string): { raw: string; fields: Record<string, string>; ntpSynchronized?: boolean };
+export interface RRSL { id: string; city: string; lab: string; state: string; host: string; region: string; }
+export interface LocalClockSources { platform: string; sources: Array<Record<string, unknown>>; hardwarePresent: boolean; summary: string; }
+export interface FailoverAssessment { verdict: string; summary: string; primarySource: boolean; secondaryFailover: boolean; rrslCovered: string[]; rrslMissing: string[]; indianReachableCount: number; checkedRrsls?: RRSL[]; probeResults?: NetworkOffset[] | null; localClocks?: LocalClockSources | null; navicPtpDetected?: boolean; }
+export interface FleetTarget { name: string; type: string; host?: string | null; url?: string | null; path?: string | null; }
+export interface FleetSummary { standard: string; generatedAtUtc: string; generatedAtIST: string | null; total: number; foreignSyncCount: number; indianSyncCount: number; errorCount: number; verdict: string; masterSha256: string; merkleRoot: string; targets: Array<Record<string, unknown>>; author: string; project: string; reference: string; }
+export interface FleetResult { target: string; type: string; summary: Record<string, unknown> | null; leafHash: string | null; audit?: unknown; error: string | null; }
+export interface FleetAuditResult { summary: FleetSummary; results: FleetResult[]; masterSha256: string; merkleRoot: string; }
+export declare const VERSION: string;
+export declare const RRSLs: RRSL[];
+export declare function matchRRSL(host: string): RRSL | null;
+export declare function assessFailover(peers: Array<string | ClassifiedPeer>, probeResults?: NetworkOffset[]): FailoverAssessment;
+export declare function probeRRSLFailover(options?: { probeFn?: (o: { host: string; timeoutMs?: number }) => Promise<NetworkOffset>; timeoutMs?: number; hosts?: string[] }): Promise<NetworkOffset[]>;
+export declare function parseChronyRefclocks(out: string): Array<Record<string, unknown>>;
+export declare function detectLocalClockSources(options?: Record<string, unknown>): LocalClockSources;
+export declare function assessFailoverAndLocalClocks(options?: { peers?: Array<string | ClassifiedPeer>; probeFn?: unknown; timeoutMs?: number; clockOpts?: Record<string, unknown>; probe?: boolean }): Promise<FailoverAssessment>;
+export declare function normalizeFleetTargets(input: unknown, baseDir?: string): FleetTarget[];
+export declare function parseTargetsText(text: string): unknown[];
+export declare function loadTargetsFile(file: string): { targets: unknown[]; baseDir: string };
+export declare function collectFleetAudit(options?: Record<string, unknown>): Promise<FleetAuditResult>;
+export declare function buildFleetSummary(results: FleetResult[], options?: { now?: Date; formatIST?: unknown }): FleetSummary;
+export declare function summarizeAudit(audit: unknown): Record<string, unknown>;
+export declare function leafHashFor(summary: unknown): string;
+export declare function merkleRoot(leaves: string[]): string;
+export declare function canonicalJson(value: unknown): string;
+export declare function generateFleetReport(options?: { fleet?: FleetAuditResult; formatIST?: unknown; now?: Date }): { html: string; sha256: string; masterSha256: string; summary: FleetSummary };
 export declare function istAuditMiddleware(options?: IstMiddlewareOptions): IstMiddleware;
 export declare function istAuditMiddleware(req: MiddlewareReq, res: MiddlewareRes, next?: NextFunction): void;

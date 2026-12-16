@@ -1,0 +1,43 @@
+name: Directory listing — adopter / auditor / co-maintainer
+description: Request to be listed in the bharat-ist-audit compliance & contributor directory
+title: "[directory] "
+labels: ["directory", "documentation"]
+body:
+  - type: dropdown
+    id: listing-type
+    attributes:
+      label: Listing type
+      options:
+        - Adopting organization
+        - Independent security auditor
+        - Co-maintainer
+        - Maintainer
+    validations:
+      required: true
+  - type: input
+    id: list-name
+    attributes:
+      label: Name (person or organization)
+    validations:
+      required: true
+  - type: input
+    id: list-org
+    attributes:
+      label: Organization
+  - type: input
+    id: list-url
+    attributes:
+      label: Public URL
+      placeholder: "https://…"
+  - type: textarea
+    id: list-focus
+    attributes:
+      label: Focus / note
+      description: "How you use or audit the G.S.R. 761(E) standard (keep claims factual)."
+  - type: checkboxes
+    id: attest
+    attributes:
+      label: Attestation
+      options:
+        - label: "I confirm this listing is accurate and I am authorized to submit it."
+          required: true

@@ -103,6 +103,8 @@ const ntpLib = require('./lib/ntp');
 const systemAuditLib = require('./lib/system-audit');
 const reportLib = require('./lib/report');
 const middlewareLib = require('./lib/middleware');
+const failoverLib = require('./lib/failover');
+const fleetLib = require('./lib/fleet');
 
 async function generateReport(options = {}) {
   const audit = options.audit || (await systemAuditLib.runSystemAudit(options));
@@ -141,5 +143,25 @@ module.exports = {
     return r;
   },
   generateReport,
-  istAuditMiddleware: middlewareLib.istAuditMiddleware
+  istAuditMiddleware: middlewareLib.istAuditMiddleware,
+  // v2.0 RRSL / NavIC-PTP failover
+  RRSLs: failoverLib.RRSLs,
+  matchRRSL: failoverLib.matchRRSL,
+  assessFailover: failoverLib.assessFailover,
+  probeRRSLFailover: failoverLib.probeRRSLFailover,
+  parseChronyRefclocks: failoverLib.parseChronyRefclocks,
+  detectLocalClockSources: failoverLib.detectLocalClockSources,
+  assessFailoverAndLocalClocks: failoverLib.assessFailoverAndLocalClocks,
+  // v2.0 fleet aggregation
+  normalizeFleetTargets: fleetLib.normalizeTargets,
+  parseTargetsText: fleetLib.parseTargetsText,
+  loadTargetsFile: fleetLib.loadTargetsFile,
+  collectFleetAudit: fleetLib.collectFleet,
+  buildFleetSummary: fleetLib.buildFleetSummary,
+  summarizeAudit: fleetLib.summarizeAudit,
+  leafHashFor: fleetLib.leafHashFor,
+  merkleRoot: fleetLib.merkleRoot,
+  canonicalJson: fleetLib.canonical,
+  generateFleetReport: fleetLib.generateFleetReport,
+  VERSION: '2.0.0'
 };

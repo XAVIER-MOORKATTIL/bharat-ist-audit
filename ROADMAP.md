@@ -58,6 +58,14 @@ This roadmap maps key milestones from **December 2026** through the **February 2
   - Remediation command mentioning `time.nplindia.org`
   - SHA-256 receipt signed with Xavier Moorkattil / SOVEREIGN-CHRONOS metadata
 - [ ] Zero runtime dependencies verified (`npm ls --depth=0` empty)
+
+## Phase Completion — All Phases Complete (v2.0.0)
+
+- [x] **Phase 1** — Governance, Docker, GitHub Action, CI setup (`1c9ecf9`)
+- [x] **Phase 2** — Multi-stack wrappers (Python/Go/Java), NTP benchmarks, outreach kit (`74c0831`)
+- [x] **Phase 3** — Telemetry, press kit, remediation guides, workshop, MoCA/NIC note (`abbd621`)
+- [x] **Phase 4 (v2.0)** — Enforcement readiness: `fleet-audit` multi-server aggregation with deterministic Merkle master hash; RRSL (5-lab) failover + NavIC/PTP local-clock checks in NTP/system audit; public compliance & contributor directory (`DIRECTORY.md`, `directory/index.html`, `scripts/build-directory.js`, directory-listing issue template); `package.json` bumped to `2.0.0`, zero dependencies preserved.
+
 - [ ] Vulnerability disclosure channel active (SECURITY.md)
 
 ---
@@ -70,4 +78,4 @@ This roadmap maps key milestones from **December 2026** through the **February 2
 - **Contact**: Xavier Moorkattil <xavier-moorkattil.github.io/>
 
 ---
-*Roadmap last updated: 2026-12-16*
+*Roadmap last updated: 2026-12-16 — Phases 1–4 complete (v2.0.0)*

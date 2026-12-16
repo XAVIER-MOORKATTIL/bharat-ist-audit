@@ -80,3 +80,18 @@ TypeScript types ship in `index.d.ts` (`"types": "./index.d.ts"`). Still **zero 
 - [Official .gov.in Git Repository (v1.1.1)](https://openforge.gov.in/plugins/git/bharat-ist-audit/bharat-ist-audit)
 - [G.S.R. 761(E) Compliance & CSIR-NPL Wiki Guide](https://openforge.gov.in/wiki/index.php?group_id=5862&pagename=BharatIstAuditGuide)
 
+## v2.0.0 — Enforcement Readiness (Phase 4)
+
+```bash
+npx bharat-ist-audit fleet-audit --targets hosts.json --report fleet-dossier.html
+# hosts.json targets: {"name":"web-1","type":"local"} | {"type":"http","url":"https://host/api/audit"}
+#                       {"type":"ssh","host":"user@host"} | {"type":"report","path":"web-1.json"}
+```
+
+- **Fleet aggregation:** many servers/containers → one inspection-ready dossier with deterministic master SHA-256 Merkle root over per-host canonical-JSON leaf hashes (`collectFleetAudit`, `generateFleetReport`, `merkleRoot`).
+- **RRSL failover:** secondary sync checked against India's 5 RRSLs (Ahmedabad, Bengaluru, Bhubaneswar, Faridabad, Guwahati) via `assessFailover` / `probeRRSLFailover`; every `runSystemAudit` result now carries `failover` + `localClocks`.
+- **NavIC/PTP hardware clocks:** `/dev/ptp*`, chrony `refclock` PPS/PTP/NMEA, or Windows PTP/NMEA providers via `detectLocalClockSources` / `parseChronyRefclocks`.
+- **Directory:** `DIRECTORY.md` + `directory/index.html`, generated zero-dependency by `node scripts/build-directory.js` from `directory/compliance-directory.json`. List yourself via `.github/ISSUE_TEMPLATE/directory-listing.yml`.
+- Still **zero runtime dependencies**; `npm test` runs the full suite (core, system-audit, middleware/report, CLI, failover, fleet).
+
+
