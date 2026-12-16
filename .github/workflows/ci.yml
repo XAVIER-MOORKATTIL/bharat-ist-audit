@@ -55,7 +55,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          microdnf install -y ca-certificates git tar xz procps-ng
+          # Standard ubi9 ships dnf (microdnf is the -minimal variant
+          # flavor); CI #6 proved assuming microdnf -> exit 127.
+          if command -v dnf >/dev/null 2>&1; then PM=dnf;
+          elif command -v microdnf >/dev/null 2>&1; then PM=microdnf;
+          else echo "ERROR: neither dnf nor microdnf found in UBI9 image" >&2; exit 1; fi
+          echo "Using package manager: $PM"
+          "$PM" install -y ca-certificates curl git tar xz procps-ng
           curl -fsSL https://nodejs.org/dist/v22.14.0/node-v22.14.0-linux-x64.tar.xz -o /tmp/node.tar.xz
           tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1
           hash -r
