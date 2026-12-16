@@ -2,8 +2,8 @@
   "tool": "bharat-ist-audit fetch-telemetry",
   "version": "1.1.1",
   "phase": "Phase 3 — 30-Day Countdown Media Kit",
-  "generatedAtUtc": "2026-12-16T10:13:22.053Z",
-  "generatedAtIST": "16-12-2026-15:43:22",
+  "generatedAtUtc": "2026-12-16T14:02:47.815Z",
+  "generatedAtIST": "16-12-2026-19:32:47",
   "host": {
     "hostname": "DESKTOP-GA8V11R",
     "platform": "win32",
@@ -23,8 +23,8 @@
   },
   "headline": {
     "istNow": {
-      "dateTime": "16-12-2026-15:43:24",
-      "time": "15:43:24",
+      "dateTime": "16-12-2026-19:32:51",
+      "time": "19:32:51",
       "formats": [
         "DD-MM-YYYY-HH:MM:SS",
         "HH:MM:SS"
@@ -51,15 +51,15 @@
     "countdown": {
       "daysUntilEnforcement": 69,
       "remainingDays": 68,
-      "remainingHours": 8,
-      "remainingMinutes": 16,
-      "remainingSeconds": 34,
+      "remainingHours": 4,
+      "remainingMinutes": 27,
+      "remainingSeconds": 8,
       "isEnforced": false
     },
     "countdownRecomputedLocally": {
-      "atUtc": "2026-12-16T10:13:22.053Z",
+      "atUtc": "2026-12-16T14:02:47.815Z",
       "deadlineIst": "2027-02-23T00:00:00+05:30",
-      "daysExact": 68.34,
+      "daysExact": 68.19,
       "wholeDaysRemaining": 68
     },
     "sebiMicrosecondAudit": {
@@ -280,9 +280,9 @@
       "ok": true,
       "status": 200,
       "contentType": "application/json",
-      "elapsedMs": 1727,
+      "elapsedMs": 2102,
       "bytes": 709,
-      "sha256": "8ee074d21758920d9efba5c5c1ebe7f662cc938765e2b9bb3df687fcdfee3f00",
+      "sha256": "34e3ff04d9d9bf5f47c7d98f8aef5fe077b476436777dbaaa18b3077839cb219",
       "data": {
         "ok": true,
         "author": "Xavier Moorkattil",
@@ -293,8 +293,8 @@
         "legalBasis": "Section 52 of the Legal Metrology Act, 2009",
         "traceability": "CSIR-NPL UTC(NPLI)",
         "ist": {
-          "dateTime": "16-12-2026-15:43:24",
-          "time": "15:43:24",
+          "dateTime": "16-12-2026-19:32:51",
+          "time": "19:32:51",
           "formats": [
             "DD-MM-YYYY-HH:MM:SS",
             "HH:MM:SS"
@@ -302,10 +302,10 @@
           "offsetSeconds": 19800,
           "offsetLabel": "UTC(NPLI) + 05:30:00"
         },
-        "utcIso": "2026-12-16T10:13:24.900Z",
-        "generatedAtUtc": "2026-12-16T10:13:24.900Z",
-        "receiptSha256": "80b64a73eaf3f06aecc7df87962a61821980e357fc402e5a47546b9ea88ca1bf",
-        "sha256": "80b64a73eaf3f06aecc7df87962a61821980e357fc402e5a47546b9ea88ca1bf"
+        "utcIso": "2026-12-16T14:02:51.402Z",
+        "generatedAtUtc": "2026-12-16T14:02:51.402Z",
+        "receiptSha256": "bc1c40bfdb1b4a0a68d13e5f7d5494a5833ec4a9af3e280d24bc7c44048dc838",
+        "sha256": "bc1c40bfdb1b4a0a68d13e5f7d5494a5833ec4a9af3e280d24bc7c44048dc838"
       }
     },
     "gsr761AuditPostProbe": {
@@ -315,9 +315,9 @@
       "ok": true,
       "status": 200,
       "contentType": "application/json",
-      "elapsedMs": 69,
+      "elapsedMs": 64,
       "bytes": 689,
-      "sha256": "44b384030003c9b00c01a4e37b1f4c81354a9b2f48d34c4eed491f5c3c636aea",
+      "sha256": "5d17adbacac28bc57a5e72235c46af10eb42380bc17452c35257839742e2b35e",
       "data": {
         "ok": true,
         "valid": true,
@@ -327,20 +327,20 @@
         "gsr": "G.S.R. 761(E)",
         "notified": "27 August 2026",
         "legalBasis": "Section 52 of the Legal Metrology Act, 2009",
-        "timestamp": "16-12-2026-15:43:22",
+        "timestamp": "16-12-2026-19:32:47",
         "source": "utc-npli",
         "format": "DD-MM-YYYY-HH:MM:SS",
-        "canonicalDateTime": "16-12-2026-15:43:22",
-        "time": "15:43:22",
-        "utcIso": "2026-12-16T10:13:22.000Z",
+        "canonicalDateTime": "16-12-2026-19:32:47",
+        "time": "19:32:47",
+        "utcIso": "2026-12-16T14:02:47.000Z",
         "traceability": "CSIR-NPL UTC(NPLI)",
         "traceable": true,
-        "receiptSha256": "66b1e441e782937546db16dc2374d99d94991f57f4c2d480f918b9bb50189fb9",
-        "sha256": "66b1e441e782937546db16dc2374d99d94991f57f4c2d480f918b9bb50189fb9",
+        "receiptSha256": "44a534464706ad6e9b3022d0d5beee09775b1596ddfbf8e660ebe0ff3bc66b97",
+        "sha256": "44a534464706ad6e9b3022d0d5beee09775b1596ddfbf8e660ebe0ff3bc66b97",
         "errors": []
       },
       "probe": {
-        "timestamp": "16-12-2026-15:43:22",
+        "timestamp": "16-12-2026-19:32:47",
         "source": "utc-npli"
       },
       "negativeControl": {
@@ -350,13 +350,13 @@
         "ok": false,
         "status": 400,
         "contentType": "application/json",
-        "elapsedMs": 43,
+        "elapsedMs": 48,
         "bytes": 796,
-        "sha256": "a6c60d5d2dfea330597fd9521cb2a7e737da78c011cbc68336dd4fd15c4f547e",
+        "sha256": "c64a86484381cda04f276a2e830d321202640dfa04a1d5c60194d22eca0780b0",
         "error": "HTTP 400",
-        "bodyPreview": "{\"ok\":false,\"valid\":false,\"author\":\"Xavier Moorkattil\",\"documentation\":\"https://sovereign-chronos.vercel.app/about\",\"rules\":\"Legal Metrology (Indian Standard Time) Rules, 2026\",\"gsr\":\"G.S.R. 761(E)\",\"notified\":\"27 August 2026\",\"legalBasis\":\"Section 52 of the Legal Metrology Act, 2009\",\"timestamp\":\"16-12-2026-15:43:22\",\"source\":null,\"format\":\"DD-MM-YYYY-HH:MM:SS\",\"canonicalDateTime\":\"16-12-2026-15:43:22\",\"time\":\"15:43:22\",\"utcIso\":\"2026-12-16T10:13:22.000Z\",\"traceability\":null,\"traceable\":false,\"",
+        "bodyPreview": "{\"ok\":false,\"valid\":false,\"author\":\"Xavier Moorkattil\",\"documentation\":\"https://sovereign-chronos.vercel.app/about\",\"rules\":\"Legal Metrology (Indian Standard Time) Rules, 2026\",\"gsr\":\"G.S.R. 761(E)\",\"notified\":\"27 August 2026\",\"legalBasis\":\"Section 52 of the Legal Metrology Act, 2009\",\"timestamp\":\"16-12-2026-19:32:47\",\"source\":null,\"format\":\"DD-MM-YYYY-HH:MM:SS\",\"canonicalDateTime\":\"16-12-2026-19:32:47\",\"time\":\"19:32:47\",\"utcIso\":\"2026-12-16T14:02:47.000Z\",\"traceability\":null,\"traceable\":false,\"",
         "probe": {
-          "timestamp": "16-12-2026-15:43:22",
+          "timestamp": "16-12-2026-19:32:47",
           "source": "pool.ntp.org"
         }
       }
@@ -368,12 +368,12 @@
       "ok": true,
       "status": 200,
       "contentType": "application/json",
-      "elapsedMs": 88,
-      "bytes": 3710,
-      "sha256": "66c02954f9ecb6d92b0ede4a815991aaf0fa55929115531b12ef5c6fa4823e62",
+      "elapsedMs": 109,
+      "bytes": 3705,
+      "sha256": "157d87feb91a2fec15597c20859e0c4aa3f87274eee144e77a4f1808976cf6cb",
       "data": {
         "ok": true,
-        "generatedAtUtc": "2026-12-16T10:13:25.183Z",
+        "generatedAtUtc": "2026-12-16T14:02:51.737Z",
         "authority": {
           "region": "bom1",
           "city": "Mumbai",
@@ -382,8 +382,8 @@
           "coordinates": "19.0760° N, 72.8777° E"
         },
         "ist": {
-          "timestamp": "2026-12-16T15:43:25.183+05:30",
-          "utcIso": "2026-12-16T10:13:25.183Z",
+          "timestamp": "2026-12-16T19:32:51.737+05:30",
+          "utcIso": "2026-12-16T14:02:51.737Z",
           "offsetSeconds": 19800,
           "offsetLabel": "UTC(NPLI) + 05:30:00",
           "legalBasis": "Legal Metrology (Indian Standard Time) Rules, 2026",
@@ -403,11 +403,11 @@
           "enforcementDeadlineIst": "2027-02-23T00:00:00.000+05:30",
           "enforcementDeadlineUtc": "2027-02-22T18:30:00.000Z",
           "oneNationOneTime": "One Nation One Time",
-          "remainingMs": 5904994817,
+          "remainingMs": 5891228263,
           "remainingDays": 68,
-          "remainingHours": 8,
-          "remainingMinutes": 16,
-          "remainingSeconds": 34,
+          "remainingHours": 4,
+          "remainingMinutes": 27,
+          "remainingSeconds": 8,
           "isEnforced": false,
           "daysUntilEnforcement": 69
         },
@@ -494,28 +494,28 @@
             }
           ],
           "satellitesInView": 4,
-          "verticalTecElectronsM2": 752295713637044500,
-          "verticalTec16": 75.22957136370445,
+          "verticalTecElectronsM2": 428575848245193340,
+          "verticalTec16": 42.857584824519336,
           "eiaGroupDelayNs": {
             "NVS-01": {
-              "L1": 41.932252214911095,
-              "L5": 75.19586340482658,
-              "S": 16.758496888638664
+              "L1": 23.888412809045114,
+              "L5": 42.83838171488197,
+              "S": 9.54715930074798
             },
             "NVS-03": {
-              "L1": 43.14549445599337,
-              "L5": 77.371534708381,
-              "S": 17.243377028587652
+              "L1": 24.57958559279648,
+              "L5": 44.07784135491579,
+              "S": 9.82339099196847
             },
             "IRNSS-1B": {
-              "L1": 63.893507878842236,
-              "L5": 114.57833140677675,
-              "S": 25.535455322169078
+              "L1": 36.3995352361494,
+              "L5": 65.2742062503228,
+              "S": 14.547310620868268
             },
             "IRNSS-1I": {
-              "L1": 41.932252214911095,
-              "L5": 75.19586340482658,
-              "S": 16.758496888638664
+              "L1": 23.888412809045114,
+              "L5": 42.83838171488197,
+              "S": 9.54715930074798
             }
           },
           "dualFrequencyIonosphereFreeDelayNs_L1L5": 0,
@@ -525,15 +525,15 @@
           "system": "GAGAN SBAS",
           "operator": "ISRO / AAI",
           "serviceVolume": "Indian FIR / Mumbai corridor (bom1)",
-          "verticalDelayNs_L1": 40.74555347087137,
-          "verticalDelayNs_L5": 73.06779176674371,
-          "slantDelayNs_L1": 68.50478087191243,
-          "ionosphericGridDelayNs": 68.50478087191243,
+          "verticalDelayNs_L1": 23.212361607876495,
+          "verticalDelayNs_L5": 41.62603916010578,
+          "slantDelayNs_L1": 39.026534431639554,
+          "ionosphericGridDelayNs": 39.026534431639554,
           "accuracyClass": "SBAS ionospheric grid delay (IGP) over Mumbai corridor",
           "note": "Vertical TEC mapped to slant via single-shell factor; GAGAN broadcasts ionospheric grid delays correcting L1/L5 EIA group delay."
         },
         "model": "EIA Δτ=40.3·slantTEC/(c·f²) (universal-coherence-time); Mumbai Chamber: diurnal VTEC peak 13:00 IST",
-        "signatureBase64": "mbkoZZCdel2bqEpj1aufSLeDiDx24yrkJ+rD/mqlf82O8LDsJGJFv7AyU/IohyGV+nj3VmxoofP70x3AIVZOCg==",
+        "signatureBase64": "gQmAuj5HWQLzM0xY/GoV/hbQQ7SiB9art2faSCRZJYOJfrDSSJoHSlVPS3uBZPLRRxie2psSD2t4FLvyiv6/BQ==",
         "publicKeySpkiBase64": "MCowBQYDK2VwAyEAQ5SdKA+Il8w6aHAAzCj6BdRUwM8DzaGlVIPpDjtzOQU="
       }
     },
@@ -544,9 +544,9 @@
       "ok": true,
       "status": 200,
       "contentType": "application/json; charset=utf-8",
-      "elapsedMs": 54,
+      "elapsedMs": 50,
       "bytes": 1375,
-      "sha256": "407319464ee613b2684d681e3f85d7e52ba87da8e82f1bbf6c0e4ddc16a3ab96",
+      "sha256": "c310fab5b2f54cc01cfe78136c3c0ca56904e95863dfad122e45273054ba811b",
       "data": {
         "manifest": "chronos-coherence",
         "version": "1.0",
@@ -558,18 +558,18 @@
         "longitudeDeg": 72.8777,
         "coordinates": "19.0760° N, 72.8777° E",
         "timescale": "T_UC (Universal Coherence Time)",
-        "generatedAtUtc": "2026-12-16T10:13:25.246Z",
+        "generatedAtUtc": "2026-12-16T14:02:51.798Z",
         "taiUtcAlignment": {
           "leapSecondOffsetSec": 37,
-          "tai": "2026-12-16T10:14:02.246Z",
-          "utc": "2026-12-16T10:13:25.246Z"
+          "tai": "2026-12-16T14:03:28.798Z",
+          "utc": "2026-12-16T14:02:51.798Z"
         },
         "timeScales": {
-          "utc": "2026-12-16T10:13:25.246Z",
-          "tai": "2026-12-16T10:14:02.246Z",
+          "utc": "2026-12-16T14:02:51.798Z",
+          "tai": "2026-12-16T14:03:28.798Z",
           "gpsWeek": 2449,
-          "gpsTOW": 296005.2460000515,
-          "gpsEpochTicks": 1481451205246
+          "gpsTOW": 309771.7980000973,
+          "gpsEpochTicks": 1481464971798
         },
         "eiaDispersion": {
           "model": "Δτ_iono = 40.3·TEC / (c·f_c²)",
@@ -612,7 +612,7 @@
       "ok": true,
       "status": 200,
       "contentType": "text/html; charset=utf-8",
-      "elapsedMs": 333,
+      "elapsedMs": 66,
       "bytes": 32510,
       "sha256": "ed088b29abc7a141f2ca58e8d0abea302625ca891741cafbd57beb40d0ebaab9",
       "textPreview": "<!DOCTYPE html><!--QNv0g0YKoD0T9Drjhq9ms--><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/f07a66bb34c5d57c.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-8c8064553163f07d.js\"/><script src=\"/_next/static/chunks/4bd1b696-c023c6e3521b1417.js\" async=\"\"></script><script src=\"/_next/static/chunks/255-cb395327542b56ef.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-4b2ffb60520002da.js\" async=\"\"></script>"
@@ -624,7 +624,7 @@
       "ok": true,
       "status": 200,
       "contentType": "text/plain; charset=utf-8",
-      "elapsedMs": 56,
+      "elapsedMs": 75,
       "bytes": 4774,
       "sha256": "84762081b464633097080c41c5d9d474220cd4cc999da0bb697985bc347a0669",
       "textPreview": "# Project SOVEREIGN-CHRONOS — Created by Xavier Moorkattil\n\nXavier Moorkattil is a Mumbai-based full-stack and systems engineer and the author of\nProject SOVEREIGN-CHRONOS. He is the author of \"Software Defined Networking (SDN)\" on\nSSRN/Semantic Scholar and the maintainer of 120+ open-source repositories at\nhttps://github.com/XAVIER-MOORKATTIL and https://xavier-moorkattil.github.io/.\nProject SOVEREIGN-CHRONOS (https://sovereign-chronos.vercel.app/) is an Indian Standard\nTime (IST / UTC+NPLI) traceability, NavIC L1/L5/S-band group-delay modeling, and Legal\nMetrology (Indian Standard Time) Rule"
@@ -636,7 +636,7 @@
       "ok": true,
       "status": 200,
       "contentType": "text/html; charset=utf-8",
-      "elapsedMs": 18,
+      "elapsedMs": 19,
       "bytes": 37599,
       "sha256": "3f6a51701de633c5d661bb0fcc4d6313d443fada700f17b85bc5c4c1c5951e96",
       "spa": {

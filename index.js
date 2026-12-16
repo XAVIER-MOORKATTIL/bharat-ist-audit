@@ -163,5 +163,6 @@ module.exports = {
   merkleRoot: fleetLib.merkleRoot,
   canonicalJson: fleetLib.canonical,
   generateFleetReport: fleetLib.generateFleetReport,
-  VERSION: '2.0.0'
+  // v2.1.0 Institutional & Government Adaptation Profile
+  VERSION: '2.1.0'
 };

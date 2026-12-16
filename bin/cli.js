@@ -22,6 +22,9 @@ if (command === 'now') {
     const rest = args.slice(1);
     const wantsReport = rest.includes('--report');
     const noNetwork = rest.includes('--no-network');
+    const govIntranet = rest.includes('--gov-intranet');
+    const entityIdIdx = rest.indexOf('--entity-id');
+    const entityId = entityIdIdx >= 0 && rest[entityIdIdx + 1] ? rest[entityIdIdx + 1] : null;
     const timeoutIdx = rest.indexOf('--timeout');
     let timeoutMs = 3000;
     if (timeoutIdx >= 0 && rest[timeoutIdx + 1]) timeoutMs = Number(rest[timeoutIdx + 1]) || 3000;
@@ -31,7 +34,7 @@ if (command === 'now') {
       if (rest[i] === '--output' && rest[i + 1]) reportFile = rest[i + 1];
     }
     try {
-      const audit = await runSystemAudit({ measure: !noNetwork, timeoutMs });
+      const audit = await runSystemAudit({ measure: !noNetwork, timeoutMs, govIntranet, entityId });
       if (wantsReport) {
         const r = await generateReport({ audit });
         if (reportFile) { fs.mkdirSync(path.dirname(path.resolve(reportFile)), { recursive: true }); fs.writeFileSync(reportFile, r.html, 'utf8'); }
@@ -51,15 +54,44 @@ if (command === 'now') {
     const reportFile = val('--report') || val('--output');
     const timeoutMs = Number(val('--timeout')) || 5000;
     const noNetwork = rest.includes('--no-network');
+    const govIntranet = rest.includes('--gov-intranet');
+    const entityId = val('--entity-id');
+    const format = val('--format') || (rest.includes('--format') ? 'siem-json' : null);
     try {
       let targets = [], baseDir = process.cwd();
       if (targetsFile) { const loaded = loadTargetsFile(targetsFile); targets = loaded.targets; baseDir = loaded.baseDir; }
       else {
-        const positional = rest.filter(a => !a.startsWith('--') && a !== targetsFile && a !== reportFile);
+              const positional = rest.filter(a => !a.startsWith('--') && a !== targetsFile && a !== reportFile && a !== val('--format') && a !== entityId);
         targets = positional.length ? positional : [{ name: 'local', type: 'local' }];
       }
-      const runLocalAudit = async () => ({ audit: await runSystemAudit({ measure: !noNetwork, timeoutMs }) });
+      const runLocalAudit = async () => ({ audit: await runSystemAudit({ measure: !noNetwork, timeoutMs, govIntranet, entityId }) });
       const fleet = await collectFleetAudit({ targets, baseDir, runLocalAudit, timeoutMs, formatIST });
+      if (format === 'siem-json') {
+        const siemRecords = fleet.results.map(r => ({
+          timestampUtc: fleet.summary.generatedAtUtc,
+          timestampIst: fleet.summary.generatedAtIST,
+          standard: fleet.summary.standard,
+          target: r.target,
+          type: r.type,
+          error: r.error,
+          summary: r.summary,
+          leafHash: r.leafHash,
+          masterSha256: fleet.masterSha256,
+          author: 'Xavier Moorkattil',
+          orcid: '0000-0002-6525-1631'
+        }));
+        const siemOutput = JSON.stringify({
+          format: 'siem-json',
+          masterSha256: fleet.masterSha256,
+          total: fleet.summary.total,
+          verdict: fleet.summary.verdict,
+          records: siemRecords
+        }, null, 2) + '\n';
+        if (reportFile) { fs.mkdirSync(path.dirname(path.resolve(reportFile)), { recursive: true }); fs.writeFileSync(reportFile, siemOutput, 'utf8'); }
+        fs.writeSync(1, siemOutput);
+        process.exitCode = fleet.summary.foreignSyncCount > 0 ? 1 : 0;
+        return;
+      }
       if (reportFile || rest.includes('--report')) {
         const r = generateFleetReport({ fleet, formatIST });
         if (reportFile) { fs.mkdirSync(path.dirname(path.resolve(reportFile)), { recursive: true }); fs.writeFileSync(reportFile, r.html, 'utf8'); }

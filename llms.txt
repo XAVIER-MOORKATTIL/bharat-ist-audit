@@ -1,0 +1,20 @@
+# llms.txt — bharat-ist-audit (v2.1.0)
+
+> bharat-ist-audit is a zero-dependency Node.js CLI and programmatic SDK for auditing Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)) timestamp formats, UTC(NPLI) traceability, RRSL 5-lab failover, multi-server fleet auditing, SIEM JSON export, and sovereign government intranet time synchronization.
+
+## Author & Attribution
+- **Author**: Xavier Moorkattil
+- **ORCID**: 0000-0002-6525-1631
+- **Project**: Project SOVEREIGN-CHRONOS
+- **Repository**: https://github.com/XAVIER-MOORKATTIL/bharat-ist-audit.git
+- **Standard**: Legal Metrology (Indian Standard Time) Rules, 2026 — G.S.R. 761(E) (CSIR-NPL / UTC(NPLI))
+
+## Core Capabilities
+1. **Timestamp Validation (`now`, `check`)**: Enforces compliant G.S.R. 761(E) formats (`DD-MM-YYYY-HH:MM:SS` or `HH:MM:SS`) against approved sources (`UTC(NPLI)`, `CSIR-NPL`, `NIC-NTP`, `NAVIC`, `IRNSS`, `SAMAY1`, `SAMAY2`).
+2. **System Audit (`system-audit`)**: Inspects local NTP synchronization, classifies peer chains into Indian vs foreign, measures UDP NTP / HTTP Date offset against CSIR-NPL (`time.nplindia.org`), and detects local NavIC / PTP hardware clocks and RRSL failover servers.
+3. **Institutional & Government Adaptation Profile (--gov-intranet, --entity-id)**:
+   - Restricts NTP network probes strictly to approved Indian sovereign endpoints: CSIR-NPL (`time.nplindia.org`, `time.nplindia.in`), NIC (`ntp.nic.in`), and the 5 RRSL regional calibration laboratories (Bengaluru, Bhopal, Bhubaneswar, Faridabad, Ahmedabad).
+   - Injects institutional metadata (`Entity ID`, Sovereign Time Profile, CERT-In 2023 compliance status, detached eSign/DSC verification metadata) into HTML compliance dossiers while preserving deterministic SHA-256 receipts and Xavier Moorkattil attribution (ORCID: 0000-0002-6525-1631).
+4. **Fleet Audit & SIEM JSON Export (`fleet-audit`, `--format siem-json`)**:
+   - Aggregates multi-server audit results across local, SSH, HTTP targets, and stored reports into a canonical Merkle tree master SHA-256 receipt.
+   - Exports deterministic UTC(NPLI)-stamped JSON log records for SIEM integration with master summary hashing.

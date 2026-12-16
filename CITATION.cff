@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: Moorkattil
+    given-names: Xavier
+    orcid: "https://orcid.org/0000-0002-6525-1631"
+title: "bharat-ist-audit: Institutional & Government Adaptation Profile (G.S.R. 761(E))"
+version: "2.1.0"
+date-released: 2026-12-16
+url: "https://github.com/XAVIER-MOORKATTIL/bharat-ist-audit"
+repository-code: "https://github.com/XAVIER-MOORKATTIL/bharat-ist-audit.git"
+license: MIT
+abstract: "Zero-dependency Node.js CLI and SDK for auditing Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)) timestamp formats, UTC(NPLI) traceability, RRSL/NavIC failover, SIEM JSON export, and sovereign intranet timing enforcement."

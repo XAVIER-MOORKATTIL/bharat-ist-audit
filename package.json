@@ -1,7 +1,7 @@
 {
   "name": "bharat-ist-audit",
-  "version": "2.0.0",
-  "description": "Zero-dependency CLI and SDK for auditing Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)) timestamp formats, UTC(NPLI) traceability, RRSL/NavIC failover and multi-server fleet aggregation.",
+  "version": "2.1.0",
+  "description": "Zero-dependency CLI and SDK for auditing Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)) timestamp formats, UTC(NPLI) traceability, RRSL/NavIC failover, SIEM JSON export, and sovereign intranet timing enforcement.",
   "main": "index.js",
   "types": "index.d.ts",
   "exports": {
@@ -14,7 +14,7 @@
     "bharat-ist-audit": "bin/cli.js"
   },
   "scripts": {
-    "test": "node --test --test-concurrency=1 test/core.test.js test/system-audit.test.js test/middleware-report.test.js test/cli.test.js test/failover.test.js test/fleet.test.js",
+    "test": "node --test --test-concurrency=1 test/core.test.js test/system-audit.test.js test/middleware-report.test.js test/cli.test.js test/failover.test.js test/fleet.test.js test/gov-profile.test.js",
     "build-directory": "node scripts/build-directory.js"
   },
   "files": [
