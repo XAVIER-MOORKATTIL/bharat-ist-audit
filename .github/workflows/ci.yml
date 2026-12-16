@@ -56,16 +56,21 @@ jobs:
         run: |
           set -euo pipefail
           # Standard ubi9 ships dnf (microdnf is the -minimal variant
-          # flavor); CI #6 proved assuming microdnf -> exit 127.
-          if command -v dnf >/dev/null 2>&1; then PM=dnf;
-          elif command -v microdnf >/dev/null 2>&1; then PM=microdnf;
-          else echo "ERROR: neither dnf nor microdnf found in UBI9 image" >&2; exit 1; fi
-          echo "Using package manager: $PM"
-          "$PM" install -y ca-certificates curl git tar xz procps-ng
-          curl -fsSL https://nodejs.org/dist/v22.14.0/node-v22.14.0-linux-x64.tar.xz -o /tmp/node.tar.xz
-          tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1
+          # flavor); CI #6 proved assuming microdnf -> exit 127, and
+          # #7 showed dnf install also fails (exit 1) because the
+          # image has no enabled repos/subscription without an
+          # explicit `dnf install --installroot` trick or a mounted
+          # RHEL subscription. So: make the image self-sufficient
+          # WITHOUT package repos — curl the official Node 22
+          # tarball using only what ubi9 already ships (curl, tar,
+          # gzip are in the base image; xz is NOT, hence .tar.gz).
+          # Then verify the toolchain actually works before testing.
+          curl -fsSL https://nodejs.org/dist/v22.14.0/node-v22.14.0-linux-x64.tar.gz -o /tmp/node.tar.gz
+          tar -xzf /tmp/node.tar.gz -C /usr/local --strip-components=1
           hash -r
           node --version && npm --version
+          npmibility="$(mktemp -d)"; echo 'test("smoke",()=>{})' > "$npmibility/smoke.test.js"
+          (cd "$npmibility" && node --test --test-concurrency=1 smoke.test.js)
       - name: Run full test suite inside UBI9 container
         shell: bash
         run: npm test
