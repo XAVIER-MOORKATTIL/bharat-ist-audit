@@ -40,7 +40,7 @@ test('runSystemAudit includes govIntranet and entityId metadata', async () => {
 test('generateReport with govIntranet and entityId renders Institutional Inspection Header and ORCID attribution', async () => {
   const audit = await runSystemAudit({ measure: false, govIntranet: true, entityId: 'GOV-NIC-01' });
   const rep = await generateReport({ audit });
-  assert.ok(rep.html.includes('Institutional & Government Adaptation Profile (v2.1.0)'));
+  assert.ok(rep.html.includes('Institutional & Government Adaptation Profile (v2.1.4)'));
   assert.ok(rep.html.includes('GOV-NIC-01'));
   assert.ok(rep.html.includes('0000-0002-6525-1631'));
   assert.equal(rep.receipt.entityId, 'GOV-NIC-01');

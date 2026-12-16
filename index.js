@@ -82,7 +82,7 @@ function auditRecord({ timestamp, source = 'UTC(NPLI)' } = {}) {
   const compliant = formatResult.valid && sourceRecognized;
   const payload = {
     compliant,
-    standard: 'Legal Metrology (Indian Standard Time) Rules, 2026 — G.S.R. 761(E)',
+    standard: 'Legal Metrology (Indian Standard Time) Rules, 2026 â€” G.S.R. 761(E)',
     timestamp: timestamp || null,
     detectedFormat: formatResult.format,
     traceabilitySource: source || null,
@@ -163,6 +163,6 @@ module.exports = {
   merkleRoot: fleetLib.merkleRoot,
   canonicalJson: fleetLib.canonical,
   generateFleetReport: fleetLib.generateFleetReport,
-  // v2.1.0 Institutional & Government Adaptation Profile
-  VERSION: '2.1.0'
+  // v2.1.4 Institutional & Government Adaptation Profile
+  VERSION: '2.1.4'
 };

@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 const test=require('node:test');const assert=require('node:assert/strict');
 const fs=require('node:fs');const os=require('node:os');const path=require('node:path');const http=require('node:http');
 const {spawnSync}=require('node:child_process');
@@ -59,7 +59,7 @@ test('CLI fleet-audit with report file target',()=>{
  fs.rmSync(dir,{recursive:true,force:true});
 });
 test('version 2.1.0 + zero deps',()=>{
- assert.equal(lib.VERSION,'2.1.0');
- const pkg=require('../package.json');assert.equal(pkg.version,'2.1.0');
+ assert.equal(lib.VERSION,'2.1.4');
+ const pkg=require('../package.json');assert.equal(pkg.version,'2.1.4');
  assert.ok(!pkg.dependencies||Object.keys(pkg.dependencies).length===0);
 });

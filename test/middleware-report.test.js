@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 const test=require('node:test');const assert=require('node:assert/strict');
 const lib=require('../index');
 function mockRes(){const h={};return{headers:h,setHeader(k,v){h[k]=v;}};}
@@ -36,6 +36,6 @@ test('generateReport with injected audit+now is deterministic hash shape',async(
 });
 test('zero runtime dependencies in package.json',()=>{
  const pkg=require('../package.json');
- assert.equal(pkg.version,'2.1.0');assert.equal(pkg.types,'index.d.ts');
+ assert.equal(pkg.version,'2.1.4');assert.equal(pkg.types,'index.d.ts');
  assert.ok(!pkg.dependencies||Object.keys(pkg.dependencies).length===0);
 });
