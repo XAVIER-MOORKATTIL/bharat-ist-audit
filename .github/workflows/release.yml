@@ -8,8 +8,8 @@ on:
 permissions:
   # contents: read for the tagged-source checkout provenance attests
   # to; contents: write to create the Release + attach the SBOM;
-  # id-token: write is required by `npm publish --provenance`
-  # (Sigstore OIDC attestation).
+  # id-token: write is required for BOTH the Sigstore provenance
+  # attestation AND npm Trusted Publishing OIDC token exchange.
   contents: write
   id-token: write
 
@@ -54,13 +54,26 @@ jobs:
           name: Release ${{ github.ref_name }}
           files: sbom.cdx.json
           generate_release_notes: true
-      # Provenance preconditions: public GitHub repo, id-token: write
-      # (above), registry-url on setup-node (above), and
-      # package.json `repository.url` matching THIS repo (fixed from
-      # sovereign-chronos to XAVIER-MOORKATTIL/bharat-ist-audit;
-      # a mismatch makes npm reject the attestation source).
-      # `--access public` is required for a first-time publish.
-      - name: Publish to npm with provenance attestation
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # Trusted Publishing (OIDC, tokenless) — replaces the
+      # NPM_TOKEN secret, whose publish in Release #2 failed at
+      # this step (token missing/invalid/2FA-bound). Requirements
+      # (npm docs "Trusted publishing with OIDC"): npm CLI >=11.5.1
+      # and Node >=22.14.0, `id-token: write` (set above),
+      # `registry-url` on setup-node (set above), and NO
+      # NODE_AUTH_TOKEN — the CLI detects the OIDC environment and
+      # exchanges the short-lived GitHub ID token automatically.
+      # `--provenance` still generates the Sigstore attestation;
+      # `--access public` is required for this first 2.0.0 publish.
+      # One-time npmjs.com setup (package page -> Access ->
+      # Trusted Publisher -> GitHub Actions): org/user
+      # XAVIER-MOORKATTIL, repository bharat-ist-audit, workflow
+      # filename release.yml, Environment (blank), Allowed actions:
+      # npm publish. Until that is configured, this step fails with
+      # an OIDC/trusted-publisher error — then just
+      # "Re-run failed jobs" on that run (Release steps before
+      # publish are idempotent).
+      - name: Publish to npm via Trusted Publishing (OIDC) + provenance
+        run: |
+          npm install -g npm@latest
+          npm --version
+          npm publish --provenance --access public
