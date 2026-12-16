@@ -2,7 +2,18 @@
 
 Zero-dependency CLI and Node.js SDK for validating **Legal Metrology (Indian Standard Time) Rules, 2026 (`G.S.R. 761(E)`)** timestamp formats (`HH:MM:SS` and `DD-MM-YYYY-HH:MM:SS`) and `UTC(NPLI)` traceability receipts.
 
+[![CI Matrix](https://github.com/XAVIER-MOORKATTIL/sovereign-chronos/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/XAVIER-MOORKATTIL/sovereign-chronos/actions/workflows/ci.yml)
+[![SBOM (CycloneDX)](https://img.shields.io/badge/SBOM-sbom.cdx.json-brightgreen)](https://github.com/XAVIER-MOORKATTIL/sovereign-chronos/releases)
+[![npm Provenance](https://img.shields.io/badge/npm%20provenance-attested-blue)](https://github.com/XAVIER-MOORKATTIL/sovereign-chronos/releases)
+[![Docker](https://img.shields.io/badge/docker-xaviermoorkattil%2Fbharat--ist--audit-blue)](https://github.com/XAVIER-MOORKATTIL/sovereign-chronos/blob/main/Dockerfile)
+
 Created by **Xavier Moorkattil** ([Portfolio](https://xavier-moorkattil.github.io/) · [Project SOVEREIGN-CHRONOS](https://sovereign-chronos.vercel.app/about)).
+
+## Quick Start (top)
+
+```bash
+npx bharat-ist-audit system-audit --report dossier.html
+```
 
 ## Installation & CLI Usage
 

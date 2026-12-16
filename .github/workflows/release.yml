@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    name: Create Release + npm publish with provenance
+    runs-on: ubuntu-latest
+    outputs:
+      upload_url: ${{ steps.create_release.outputs.upload_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Install (zero runtime deps)
+        run: npm ci --ignore-scripts
+      - name: Run tests
+        run: npm test
+      - name: Generate CycloneDX SBOM
+        run: |
+          npx @cyclonedx/bom --output-format json --output-file sbom.cdx.json
+          cat sbom.cdx.json
+      - name: Create GitHub Release with SBOM
+        id: create_release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Release ${{ github.ref_name }}
+          files: sbom.cdx.json
+          generate_release_notes: true
+      - name: Publish to npm with provenance attestation
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
