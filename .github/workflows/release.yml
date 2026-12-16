@@ -25,7 +25,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          registry-url: 'https://registry.npmjs.org'
       # Was `npm ci --ignore-scripts`, which hard-fails without a
       # lockfile ("npm ci can only install packages when your
       # package.json and package-lock.json are in sync") — that is
@@ -58,8 +57,11 @@ jobs:
       # NPM_TOKEN secret, whose publish in Release #2 failed at
       # this step (token missing/invalid/2FA-bound). Requirements
       # (npm docs "Trusted publishing with OIDC"): npm CLI >=11.5.1
-      # and Node >=22.14.0, `id-token: write` (set above),
-      # `registry-url` on setup-node (set above), and NO
+      # and Node >=22.14.0, `id-token: write` (set above), and NO
+      # `registry-url` on setup-node (deliberately omitted above:
+      # it makes setup-node write an empty `_authToken` +
+      # `always-auth` to ~/.npmrc even without NODE_AUTH_TOKEN,
+      # which breaks the OIDC token exchange) and NO
       # NODE_AUTH_TOKEN — the CLI detects the OIDC environment and
       # exchanges the short-lived GitHub ID token automatically.
       # `--provenance` still generates the Sigstore attestation;
