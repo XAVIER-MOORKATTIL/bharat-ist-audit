@@ -1,4 +1,4 @@
-const crypto = require('node:crypto');
+﻿const crypto = require('node:crypto');
 
 const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
 const TIME_ONLY_REGEX = /^([01]\d|2[0-3]):([0-5]\d):([0-5]\d)$/;
@@ -82,7 +82,7 @@ function auditRecord({ timestamp, source = 'UTC(NPLI)' } = {}) {
   const compliant = formatResult.valid && sourceRecognized;
   const payload = {
     compliant,
-    standard: 'Legal Metrology (Indian Standard Time) Rules, 2026 â€” G.S.R. 761(E)',
+    standard: 'Legal Metrology (Indian Standard Time) Rules, 2026 Ã¢â‚¬â€ G.S.R. 761(E)',
     timestamp: timestamp || null,
     detectedFormat: formatResult.format,
     traceabilitySource: source || null,
@@ -169,7 +169,7 @@ module.exports = {
   merkleRoot: fleetLib.merkleRoot,
   canonicalJson: fleetLib.canonical,
   generateFleetReport: fleetLib.generateFleetReport,
-  // v3.0.1 Sovereign Timing Enforcement, Control Plane, & Statutory Sector Profiles
+  // v3.1.0 Sovereign Timing Enforcement, Control Plane, & Statutory Sector Profiles
   enforce: enforcerLib.enforce,
   generateEnforcerConfig: enforcerLib.generateEnforcerConfig,
   guard: enforcerLib.guard,
@@ -190,6 +190,6 @@ module.exports = {
   createLedgerEntry: attestationLib.createLedgerEntry,
   computeLedgerEntryHash: attestationLib.computeLedgerEntryHash,
   canonicalStringify: attestationLib.canonicalStringify,
-  // v3.0.1 Version Bump
-  VERSION: '3.0.1'
+  // v3.1.0 Version Bump
+  VERSION: '3.1.0'
 };
