@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | Bharat IST Audit</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-flex">
+      <div class="brand">
+        <h1>🇮🇳 Bharat IST Audit</h1>
+        <p class="tagline">Legal Metrology (Indian Standard Time) Rules, 2026 Compliance & Enforcement Portal</p>
+      </div>
+      <div class="clock-display-box">
+        <div class="clock-time" id="live-time">--:--:--</div>
+        <div class="clock-date" id="live-date">--/--/----</div>
+        <div class="clock-scale">Source: UTC(NPLI) / CSIR-NPL</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="disclaimer-banner">
+    <div class="container">
+      <strong>Statutory Authority Notice:</strong> 
+      <code>bharat-ist-audit</code> is an independent, MIT-licensed open-source engineering utility. It is <strong>not</strong> endorsed by, affiliated with, or certified by the Government of India, the Department of Legal Metrology, CSIR-NPL, any RRSL, NIC, or ISRO. It does <strong>not</strong> replace statutory certification, Legal Metrology inspection, or any official compliance determination. All traceability claims reference publicly documented time sources (CSIR-NPL UTC(NPLI), NIC-NTP, NavIC/IRNSS). For legally binding compliance, engage an authorised Legal Metrology officer or RRSL.
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <section class="card" style="text-align: center; padding: 50px 20px;">
+      <h2 style="font-size: 3rem; color: var(--navy); margin-bottom: 15px;">404 — Page Not Found</h2>
+      <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto 30px auto; color: var(--text-muted);">
+        The requested path does not exist on the Bharat IST Audit portal. Please verify your URL or return to the sovereign time compliance home portal.
+      </p>
+      <a href="./" class="action-btn" style="display: inline-block; text-decoration: none;">Return to Portal Home</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p><strong>Bharat IST Audit v3.1.0</strong> — Project Sovereign Chronos | Author: Xavier Moorkattil</p>
+      <p class="footer-notice">Licensed under MIT. Zero runtime dependencies. Fully offline-capable.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Lightweight live clock for 404 page consistency
+    function updateClock() {
+      const now = new Date();
+      const istTime = new Date(now.getTime() + (330 + now.getTimezoneOffset()) * 60000);
+      const h = String(istTime.getHours()).padStart(2, '0');
+      const m = String(istTime.getMinutes()).padStart(2, '0');
+      const s = String(istTime.getSeconds()).padStart(2, '0');
+      const dd = String(istTime.getDate()).padStart(2, '0');
+      const mm = String(istTime.getMonth() + 1).padStart(2, '0');
+      const yyyy = istTime.getFullYear();
+      
+      const timeEl = document.getElementById('live-time');
+      const dateEl = document.getElementById('live-date');
+      if (timeEl) timeEl.textContent = `${h}:${m}:${s}`;
+      if (dateEl) dateEl.textContent = `${dd}-${mm}-${yyyy}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
