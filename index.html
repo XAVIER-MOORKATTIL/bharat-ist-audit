@@ -4,8 +4,70 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bharat IST Audit — Sovereign Time & Compliance Portal (G.S.R. 761(E))</title>
+  <meta name="description" content="Official compliance portal for Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)). 25 February 2027 enforcement deadline, One Nation One Time, UTC(NPLI) traceability, CSIR-NPL (time.nplindia.in / time.nplindia.org), RRSL, NIC, NavIC, DD-MM-YYYY-HH:MM:SS format compliance, and open-source IST audit CLI (bharat-ist-audit).">
+  <meta name="keywords" content="Legal Metrology IST Rules 2026, G.S.R. 761(E), Indian Standard Time, UTC(NPLI), CSIR-NPL time servers, time.nplindia.in, RRSL, NIC NTP, NavIC, IRNSS, DD-MM-YYYY-HH:MM:SS, time sync compliance, site reliability engineering SRE, auditors, CTOs, NTP PTP White Rabbit, CERT-In time sync, bharat-ist-audit">
+  <meta property="og:title" content="Bharat IST Audit — Sovereign Time & Compliance Portal (G.S.R. 761(E))">
+  <meta property="og:description" content="Legal Metrology (Indian Standard Time) Rules, 2026 compliance portal, 25 February 2027 deadline tracker, UTC(NPLI) traceability, CSIR-NPL time servers, and zero-dependency audit CLI.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xavier-moorkattil.github.io/bharat-ist-audit/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "When do the Legal Metrology (IST) Rules, 2026 take effect?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)) take effect 180 days from their Gazette publication on 29 August 2026, reaching mandatory enforcement on 25 February 2027."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is India changing its time zone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No — Indian Standard Time (IST) remains UTC+05:30. The rules mandate traceable synchronization to UTC(NPLI) operated by CSIR-NPL across digital and IT infrastructure."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the official CSIR-NPL NTP server hostnames?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The official CSIR-NPL NTP server hostnames are time.nplindia.in and time.nplindia.org, alongside authorised RRSL reference clocks, NIC NTP servers (samay1.nic.in), and NavIC/IRNSS satellite timing sources."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What timestamp formats are mandated under G.S.R. 761(E)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under G.S.R. 761(E), the legally valid timestamp formats are HH:MM:SS for time-only and DD-MM-YYYY-HH:MM:SS for date and time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does G.S.R. 761(E) require redundant timing and cybersecurity safeguards?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — the rules require timing redundancy plus protection against jamming, spoofing, and cyber-intrusion with auditable traceability records and cryptographic proof receipts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can SREs and auditors check IST clock drift right now?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SREs and auditors can instantly check IST clock drift and system compliance locally by running npx bharat-ist-audit system-audit --report in their terminal."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -123,6 +185,41 @@
       </div>
     </section>
   </main>
+    <section class="card faq-card">
+      <h2>Frequently Asked Questions (G.S.R. 761(E) — All Stakeholders)</h2>
+      <p>Authoritative answers for citizens, journalists, site reliability engineers (SREs), compliance auditors, and CTOs regarding the Legal Metrology (Indian Standard Time) Rules, 2026.</p>
+      
+      <details style="margin-top: 15px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);">
+        <summary style="font-weight: 700; cursor: pointer; color: var(--navy);">When do the Legal Metrology (IST) Rules, 2026 take effect?</summary>
+        <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.95rem;">The Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)) take effect 180 days from their Gazette publication on 29 August 2026, reaching mandatory enforcement on 25 February 2027.</p>
+      </details>
+
+      <details style="margin-top: 10px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);">
+        <summary style="font-weight: 700; cursor: pointer; color: var(--navy);">Is India changing its time zone?</summary>
+        <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.95rem;">No — Indian Standard Time (IST) remains UTC+05:30. The rules mandate traceable synchronization to UTC(NPLI) operated by CSIR-NPL across digital and IT infrastructure.</p>
+      </details>
+
+      <details style="margin-top: 10px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);">
+        <summary style="font-weight: 700; cursor: pointer; color: var(--navy);">What are the official CSIR-NPL NTP server hostnames?</summary>
+        <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.95rem;">The official CSIR-NPL NTP server hostnames are <code>time.nplindia.in</code> and <code>time.nplindia.org</code>, alongside authorised RRSL reference clocks, NIC NTP servers (<code>samay1.nic.in</code>), and NavIC/IRNSS satellite timing sources.</p>
+      </details>
+
+      <details style="margin-top: 10px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);">
+        <summary style="font-weight: 700; cursor: pointer; color: var(--navy);">What timestamp formats are mandated under G.S.R. 761(E)?</summary>
+        <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.95rem;">Under G.S.R. 761(E), the legally valid timestamp formats are <code>HH:MM:SS</code> for time-only and <code>DD-MM-YYYY-HH:MM:SS</code> for date and time.</p>
+      </details>
+
+      <details style="margin-top: 10px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);">
+        <summary style="font-weight: 700; cursor: pointer; color: var(--navy);">Does G.S.R. 761(E) require redundant timing and cybersecurity safeguards?</summary>
+        <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.95rem;">Yes — the rules require timing redundancy plus protection against jamming, spoofing, and cyber-intrusion with auditable traceability records and cryptographic proof receipts.</p>
+      </details>
+
+      <details style="margin-top: 10px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);">
+        <summary style="font-weight: 700; cursor: pointer; color: var(--navy);">How can SREs and auditors check IST clock drift right now?</summary>
+        <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.95rem;">SREs and auditors can instantly check IST clock drift and system compliance locally by running <code>npx bharat-ist-audit system-audit --report</code> in their terminal.</p>
+      </details>
+    </section>
+
 
   <footer class="site-footer">
     <div class="container footer-content">
