@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bharat IST Audit — Sovereign Time & Compliance Portal (G.S.R. 761(E))</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-flex">
+      <div class="brand">
+        <h1>🇮🇳 Bharat IST Audit</h1>
+        <p class="tagline">Legal Metrology (Indian Standard Time) Rules, 2026 Compliance & Enforcement Portal</p>
+      </div>
+      <div class="clock-display-box">
+        <div class="clock-time" id="live-time">--:--:--</div>
+        <div class="clock-date" id="live-date">--/--/----</div>
+        <div class="clock-scale">Source: UTC(NPLI) / CSIR-NPL</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="disclaimer-banner">
+    <div class="container">
+      <strong>Statutory Authority Notice:</strong> 
+      `bharat-ist-audit` is an independent, MIT-licensed open-source engineering utility. It is <strong>not</strong> endorsed by, affiliated with, or certified by the Government of India, the Department of Legal Metrology, CSIR-NPL, any RRSL, NIC, or ISRO. It does <strong>not</strong> replace statutory certification, Legal Metrology inspection, or any official compliance determination. All traceability claims reference publicly documented time sources (CSIR-NPL UTC(NPLI), NIC-NTP, NavIC/IRNSS). For legally binding compliance, engage an authorised Legal Metrology officer or RRSL.
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <section class="card countdown-card">
+      <h2>Legal Metrology Enforcement Deadline (G.S.R. 761(E))</h2>
+      <p>Mandatory synchronization against authorized Indian standard time scales takes effect across critical digital infrastructure on <strong>25 February 2027</strong>.</p>
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="count-box"><span id="cd-days">--</span><label>Days</label></div>
+        <div class="count-box"><span id="cd-hours">--</span><label>Hours</label></div>
+        <div class="count-box"><span id="cd-mins">--</span><label>Minutes</label></div>
+        <div class="count-box"><span id="cd-secs">--</span><label>Seconds</label></div>
+      </div>
+    </section>
+
+    <section class="card tabs-card">
+      <div class="tab-headers">
+        <button class="tab-btn active" data-tab="citizens">Citizens & Students</button>
+        <button class="tab-btn" data-tab="msmes">MSMEs, CAs & Compliance</button>
+        <button class="tab-btn" data-tab="devs">Developers & Sysadmins</button>
+      </div>
+
+      <div class="tab-content active" id="tab-citizens">
+        <h3>For Citizens & Students</h3>
+        <p>Every digital transaction, ticket booking, trading order, and academic exam timestamp in India must align with Indian Standard Time (IST) operated by CSIR-NPL.</p>
+        <ul>
+          <li><strong>Why IST Matters:</strong> Prevents race conditions, ensures legal fairness in e-commerce, and secures national time sovereignty.</li>
+          <li><strong>Check Your Clock:</strong> Look at the live G.S.R. 761(E) clock above showing both `HH:MM:SS` (time-only) and `DD-MM-YYYY-HH:MM:SS` (date-time).</li>
+          <li><strong>Open Source Participation:</strong> Explore zero-dependency auditing tools and campus adoption kits.</li>
+        </ul>
+      </div>
+
+      <div class="tab-content" id="tab-msmes">
+        <h3>For MSMEs, CAs & Compliance Officers</h3>
+        <p>Legal Metrology (IST) Rules, 2026 place compliance obligations on digital service providers, financial platforms, logistics providers, and critical infrastructure.</p>
+        <ul>
+          <li><strong>Audit Readiness:</strong> Verify whether your enterprise servers synchronize with approved Indian NTP pools (`ntp.nic.in`, `time.nplindia.org`, `samay1.nic.in`) instead of defaulting to foreign NTP pools.</li>
+          <li><strong>Self-Audit Proof Cards:</strong> Generate verifiable SVG/PNG compliance proof cards below for your statutory records.</li>
+          <li><strong>Statutory Scope:</strong> Review sector-specific guidelines for banking, telecom, power grid, and e-commerce.</li>
+        </ul>
+      </div>
+
+      <div class="tab-content" id="tab-devs">
+        <h3>For Developers & Sysadmins</h3>
+        <p>Integrate `bharat-ist-audit` into your CI/CD pipelines and production servers with <strong>zero runtime dependencies</strong>.</p>
+        <div class="code-block-wrap">
+          <p>Run authoritative CSIR-NPL UDP/123 audit instantly:</p>
+          <code>npx bharat-ist-audit system-audit --gov-intranet</code>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText('npx bharat-ist-audit system-audit --gov-intranet')">Copy Command</button>
+        </div>
+        <div class="code-block-wrap" style="margin-top: 15px;">
+          <p>Generate compliance report & G.S.R. 761(E) SHA-256 receipt:</p>
+          <code>npx bharat-ist-audit report</code>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText('npx bharat-ist-audit report')">Copy Command</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card drift-card">
+      <h2>Browser Clock & HTTPS Drift Audit</h2>
+      <p>Browser sandboxes restrict raw UDP socket access (Port 123 NTP). Below is your browser's HTTPS Date header comparison against local system time.</p>
+      <div class="drift-results" id="drift-results">
+        <p>Click below to compare browser local time against HTTPS server Date header.</p>
+      </div>
+      <button class="action-btn" id="check-drift-btn">Run Browser Drift Check</button>
+    </section>
+
+    <section class="card generator-card">
+      <h2>Community Self-Audit Proof Card Generator</h2>
+      <p>Generate a self-contained, verifiable SVG cryptographic compliance card containing your entity name, timestamp, and SHA-256 receipt hash.</p>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="audit-entity">Entity / Node Name:</label>
+          <input type="text" id="audit-entity" value="BHARAT-NODE-01" placeholder="e.g. Server-Mumbai-01">
+        </div>
+        <div class="form-group">
+          <label for="audit-source">Traceability Source:</label>
+          <select id="audit-source">
+            <option value="UTC(NPLI)">CSIR-NPL UTC(NPLI)</option>
+            <option value="NIC-NTP">NIC-NTP (samay1.nic.in)</option>
+            <option value="NAVIC">NavIC / IRNSS Satellite Receiver</option>
+            <option value="RRSL-BLR">RRSL Bengaluru Reference Clock</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="action-btn" id="generate-card-btn">Generate Proof Card</button>
+
+      <div class="preview-container" id="svg-preview-wrap"></div>
+
+      <div class="generator-actions" id="gen-actions" style="display: none; margin-top: 15px;">
+        <button class="action-btn secondary" id="download-svg-btn">Download SVG Card</button>
+        <button class="action-btn secondary" id="download-png-btn">Download PNG Card</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p><strong>Bharat IST Audit v3.1.0</strong> — Project Sovereign Chronos | Author: Xavier Moorkattil</p>
+      <p class="footer-notice">Licensed under MIT. Zero runtime dependencies. Fully offline-capable.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
