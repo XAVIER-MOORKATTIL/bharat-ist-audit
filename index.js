@@ -113,6 +113,9 @@ const hardwarePtpLib = require('./lib/hardware-ptp');
 const navicReceiverLib = require('./lib/navic-receiver');
 const auditChainLib = require('./lib/audit-chain');
 const benchmarkLib = require('./lib/benchmark');
+const ntsRoughtimeLib = require('./lib/nts-roughtime');
+const asymmetryLib = require('./lib/asymmetry');
+const hwAttestLib = require('./lib/hw-attest');
 
 async function generateReport(options = {}) {
   const audit = options.audit || (await systemAuditLib.runSystemAudit(options));
@@ -205,6 +208,18 @@ module.exports = {
   DEFAULT_BENCHMARK_HISTORY: benchmarkLib.DEFAULT_BENCHMARK_HISTORY,
   DEFAULT_SVG_PATH: benchmarkLib.DEFAULT_SVG_PATH,
   DEFAULT_HTML_PATH: benchmarkLib.DEFAULT_HTML_PATH,
-  // v3.2.0 Version Bump
-  VERSION: '3.1.0'
+  // v3.0 Pillar 1: NTS-KE & Roughtime Signed Proofs
+  probeNtsKe: ntsRoughtimeLib.probeNtsKe,
+  generateRoughtimeKeyPair: ntsRoughtimeLib.generateRoughtimeKeyPair,
+  createSignedTimeProof: ntsRoughtimeLib.createSignedTimeProof,
+  verifySignedTimeProof: ntsRoughtimeLib.verifySignedTimeProof,
+  // v3.0 Pillar 2: Asymmetric Delay Compensation
+  analyzeAsymmetry: asymmetryLib.analyzeAsymmetry,
+  readLocalHwClockOffset: asymmetryLib.readLocalHwClockOffset,
+  // v3.0 Pillar 3: Hardware Attestation & Anchoring
+  detectHardwareTrustRoot: hwAttestLib.detectHardwareTrustRoot,
+  createAnchorBundle: hwAttestLib.createAnchorBundle,
+  verifyAnchorBundle: hwAttestLib.verifyAnchorBundle,
+  // v3.0 Version Bump
+  VERSION: '3.0.0'
 };

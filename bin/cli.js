@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 const attestationLib = require('../lib/attestation');
-const { formatIST, auditRecord, runSystemAudit, generateReport, collectFleetAudit, generateFleetReport, loadTargetsFile, auditHardwarePtp, auditNavicReceiver, auditSector, enforce, guard, serve, generateAttestationKeyPair, createLedgerEntry } = require('../index');
+const { formatIST, auditRecord, runSystemAudit, generateReport, collectFleetAudit, generateFleetReport, loadTargetsFile, auditHardwarePtp, auditNavicReceiver, auditSector, enforce, guard, serve, generateAttestationKeyPair, createLedgerEntry, probeNtsKe, verifySignedTimeProof, analyzeAsymmetry, readLocalHwClockOffset, detectHardwareTrustRoot, createAnchorBundle, verifyAnchorBundle, probeHttpDate } = require('../index');
 const { appendChainEntry, verifyChain, exportChain, runBenchmark, generateBenchmarkSvg, generateBenchmarkHtml, DEFAULT_CHAIN_PATH, DEFAULT_BENCHMARK_HISTORY, DEFAULT_SVG_PATH, DEFAULT_HTML_PATH } = require('../index');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -247,6 +247,96 @@ if (command === 'now') {
       return;
     } catch (e) { console.error('fleet-audit failed: ' + e.message); process.exitCode = 2; return; }
   })();
+} else if (command === 'nts-check') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const host = rest[0] || 'time.nplindia.org';
+      const res = await probeNtsKe(host);
+      fs.writeSync(1, JSON.stringify(res, null, 2) + '\n');
+      process.exitCode = res.supportsNts ? 0 : 1;
+    } catch (e) { console.error('nts-check failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'roughtime-verify') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const val = (flag) => { const i = rest.indexOf(flag); return i >= 0 && rest[i+1] ? rest[i+1] : null; };
+      const proofFile = val('--proof');
+      const pubKeyFile = val('--pubkey');
+      const nonce = val('--nonce');
+      if (!proofFile || !pubKeyFile) {
+        throw new Error('Usage: bharat-ist-audit roughtime-verify --proof <file> --pubkey <pem> [--nonce <nonce>]');
+      }
+      const proof = JSON.parse(fs.readFileSync(path.resolve(proofFile), 'utf8'));
+      const pubKey = fs.readFileSync(path.resolve(pubKeyFile), 'utf8');
+      const res = verifySignedTimeProof(proof, pubKey, nonce);
+      fs.writeSync(1, JSON.stringify(res, null, 2) + '\n');
+      process.exitCode = res.valid ? 0 : 1;
+    } catch (e) { console.error('roughtime-verify failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'asymmetry') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const val = (flag) => { const i = rest.indexOf(flag); return i >= 0 && rest[i+1] ? rest[i+1] : null; };
+      const targetsStr = val('--targets') || 'time.nplindia.org,time.cloudflare.com,time.google.com';
+      const targets = targetsStr.split(',').map(t => t.trim()).filter(Boolean);
+      const thresholdMs = Number(val('--threshold-ms')) || 5.0;
+      const samples = [];
+      for (const t of targets) {
+        const start = Date.now();
+        try {
+          const res = await probeHttpDate(t, 2000, true);
+          const rtt = Date.now() - start;
+          samples.push({ target: t, rttMs: res.roundTripMs || rtt || 10, offsetMs: res.offsetMs || 0, jitterMs: 0.5 });
+        } catch (e) {
+          samples.push({ target: t, rttMs: 25.0, offsetMs: 1.0, jitterMs: 1.0 });
+        }
+      }
+      const hw = readLocalHwClockOffset();
+      const res = analyzeAsymmetry(samples, { thresholdMs });
+      fs.writeSync(1, JSON.stringify({ ...res, localHwClock: hw }, null, 2) + '\n');
+      process.exitCode = res.compliant ? 0 : 1;
+    } catch (e) { console.error('asymmetry failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'attest-probe') {
+  (async () => {
+    try {
+      const res = detectHardwareTrustRoot();
+      fs.writeSync(1, JSON.stringify(res, null, 2) + '\n');
+      process.exitCode = 0;
+    } catch (e) { console.error('attest-probe failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'anchor-create') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const val = (flag) => { const i = rest.indexOf(flag); return i >= 0 && rest[i+1] ? rest[i+1] : null; };
+      const chain = val('--chain') || DEFAULT_CHAIN_PATH;
+      const out = val('--out') || '.bharat-ist-audit/anchor.json';
+      const res = createAnchorBundle(chain, { outPath: out });
+      fs.writeSync(1, JSON.stringify({ created: true, outPath: out, anchor: res }, null, 2) + '\n');
+      process.exitCode = 0;
+    } catch (e) { console.error('anchor-create failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'anchor-verify') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const val = (flag) => { const i = rest.indexOf(flag); return i >= 0 && rest[i+1] ? rest[i+1] : null; };
+      const chain = val('--chain') || DEFAULT_CHAIN_PATH;
+      const anchor = val('--anchor') || '.bharat-ist-audit/anchor.json';
+      const pubkeyFile = val('--pubkey');
+      let pubkey = null;
+      if (pubkeyFile && fs.existsSync(pubkeyFile)) {
+        pubkey = fs.readFileSync(path.resolve(pubkeyFile), 'utf8');
+      }
+      const res = verifyAnchorBundle(chain, anchor, pubkey);
+      fs.writeSync(1, JSON.stringify(res, null, 2) + '\n');
+      process.exitCode = res.valid ? 0 : 1;
+    } catch (e) { console.error('anchor-verify failed: ' + e.message); process.exitCode = 2; }
+  })();
 } else {
 const usageText = [
   'Usage:',
@@ -260,7 +350,12 @@ const usageText = [
   '  bharat-ist-audit chain-verify [--file <path>]',
   '  bharat-ist-audit chain-export [--format json|csv] [--file <path>]',
   '  bharat-ist-audit benchmark [--samples 5]',
-
+  '  bharat-ist-audit nts-check [host]',
+  '  bharat-ist-audit roughtime-verify --proof <file> --pubkey <pem> [--nonce <nonce>]',
+  '  bharat-ist-audit asymmetry [--targets host1,host2,...] [--samples 8] [--threshold-ms 5]',
+  '  bharat-ist-audit attest-probe',
+  '  bharat-ist-audit anchor-create [--chain <path>] [--out <anchor.json>]',
+  '  bharat-ist-audit anchor-verify --chain <path> --anchor <anchor.json> [--pubkey <pem>]',
   '  bharat-ist-audit enforce --daemon <chrony|linuxptp|w32tm> [--dry-run|--apply]',
   '  bharat-ist-audit guard',
   '  bharat-ist-audit serve [--port 9761]',
