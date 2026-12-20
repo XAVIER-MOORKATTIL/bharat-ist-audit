@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const attestationLib = require('../lib/attestation');
 const { formatIST, auditRecord, runSystemAudit, generateReport, collectFleetAudit, generateFleetReport, loadTargetsFile, auditHardwarePtp, auditNavicReceiver, auditSector, enforce, guard, serve, generateAttestationKeyPair, createLedgerEntry } = require('../index');
+const { appendChainEntry, verifyChain, exportChain, runBenchmark, generateBenchmarkSvg, generateBenchmarkHtml, DEFAULT_CHAIN_PATH, DEFAULT_BENCHMARK_HISTORY, DEFAULT_SVG_PATH, DEFAULT_HTML_PATH } = require('../index');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -113,6 +114,66 @@ if (command === 'now') {
       process.exitCode = 0;
     } catch (e) { console.error('keygen failed: ' + e.message); process.exitCode = 2; }
   })();
+} else if (command === 'chain-append') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const payloadFile = rest[0];
+      let payload = { action: 'manual-append', timestamp: new Date().toISOString() };
+      if (payloadFile && fs.existsSync(payloadFile)) {
+        payload = JSON.parse(fs.readFileSync(payloadFile, 'utf8'));
+      }
+      const entry = appendChainEntry(payload);
+      fs.writeSync(1, JSON.stringify(entry, null, 2) + '\n');
+      process.exitCode = 0;
+    } catch (e) { console.error('chain-append failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'chain-verify') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const fileIdx = rest.indexOf('--file');
+      const file = fileIdx >= 0 && rest[fileIdx + 1] ? rest[fileIdx + 1] : DEFAULT_CHAIN_PATH;
+      const res = verifyChain(file);
+      fs.writeSync(1, JSON.stringify(res, null, 2) + '\n');
+      process.exitCode = res.valid ? 0 : 1;
+    } catch (e) { console.error('chain-verify failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'chain-export') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const fmtIdx = rest.indexOf('--format');
+      const format = fmtIdx >= 0 && rest[fmtIdx + 1] ? rest[fmtIdx + 1] : 'json';
+      const fileIdx = rest.indexOf('--file');
+      const file = fileIdx >= 0 && rest[fileIdx + 1] ? rest[fileIdx + 1] : DEFAULT_CHAIN_PATH;
+      const output = exportChain(format, file);
+      fs.writeSync(1, output + '\n');
+      process.exitCode = 0;
+    } catch (e) { console.error('chain-export failed: ' + e.message); process.exitCode = 2; }
+  })();
+} else if (command === 'benchmark') {
+  (async () => {
+    try {
+      const rest = args.slice(1);
+      const samplesIdx = rest.indexOf('--samples');
+      const samples = samplesIdx >= 0 && rest[samplesIdx + 1] ? Number(rest[samplesIdx + 1]) : 5;
+      const res = await runBenchmark({ samples, save: true });
+      fs.writeSync(1, JSON.stringify(res, null, 2) + '\n');
+      
+      const history = [];
+      try {
+        history.push(...fs.readFileSync(DEFAULT_BENCHMARK_HISTORY, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)));
+      } catch (e) {}
+      const svg = generateBenchmarkSvg(history);
+      const html = generateBenchmarkHtml(history);
+      fs.mkdirSync(path.dirname(DEFAULT_SVG_PATH), { recursive: true });
+      fs.writeFileSync(DEFAULT_SVG_PATH, svg, 'utf8');
+      fs.writeFileSync(DEFAULT_HTML_PATH, html, 'utf8');
+
+      process.exitCode = 0;
+    } catch (e) { console.error('benchmark failed: ' + e.message); process.exitCode = 2; }
+  })();
 } else if (command === 'verify-ledger') {
   (async () => {
     try {
@@ -195,6 +256,11 @@ const usageText = [
   '  bharat-ist-audit fleet-audit --targets hosts.json --report fleet-dossier.html',
   '  bharat-ist-audit hardware-audit',
   '  bharat-ist-audit sector-audit [--profile telecom-5g|power-pmu|finance-sebi|cert-in|govt-general] [--no-network]',
+  '  bharat-ist-audit chain-append [payload.json]',
+  '  bharat-ist-audit chain-verify [--file <path>]',
+  '  bharat-ist-audit chain-export [--format json|csv] [--file <path>]',
+  '  bharat-ist-audit benchmark [--samples 5]',
+
   '  bharat-ist-audit enforce --daemon <chrony|linuxptp|w32tm> [--dry-run|--apply]',
   '  bharat-ist-audit guard',
   '  bharat-ist-audit serve [--port 9761]',

@@ -111,6 +111,8 @@ const controlPlaneLib = require('./lib/control-plane');
 const sectorProfilesLib = require('./lib/sector-profiles');
 const hardwarePtpLib = require('./lib/hardware-ptp');
 const navicReceiverLib = require('./lib/navic-receiver');
+const auditChainLib = require('./lib/audit-chain');
+const benchmarkLib = require('./lib/benchmark');
 
 async function generateReport(options = {}) {
   const audit = options.audit || (await systemAuditLib.runSystemAudit(options));
@@ -190,6 +192,19 @@ module.exports = {
   createLedgerEntry: attestationLib.createLedgerEntry,
   computeLedgerEntryHash: attestationLib.computeLedgerEntryHash,
   canonicalStringify: attestationLib.canonicalStringify,
-  // v3.1.0 Version Bump
+  // v3.2.0 Pillar 1: Tamper-Evident Audit Chain
+  appendChainEntry: auditChainLib.appendChainEntry,
+  verifyChain: auditChainLib.verifyChain,
+  readChain: auditChainLib.readChain,
+  exportChain: auditChainLib.exportChain,
+  DEFAULT_CHAIN_PATH: auditChainLib.DEFAULT_CHAIN_PATH,
+  // v3.2.0 Pillar 3: Empirical Benchmarking & SVG Chart
+  runBenchmark: benchmarkLib.runBenchmark,
+  generateBenchmarkSvg: benchmarkLib.generateBenchmarkSvg,
+  generateBenchmarkHtml: benchmarkLib.generateBenchmarkHtml,
+  DEFAULT_BENCHMARK_HISTORY: benchmarkLib.DEFAULT_BENCHMARK_HISTORY,
+  DEFAULT_SVG_PATH: benchmarkLib.DEFAULT_SVG_PATH,
+  DEFAULT_HTML_PATH: benchmarkLib.DEFAULT_HTML_PATH,
+  // v3.2.0 Version Bump
   VERSION: '3.1.0'
 };

@@ -37,3 +37,10 @@
     <priority>0.7</priority>
   </url>
 </urlset>
+  <url>
+    <loc>https://xavier-moorkattil.github.io/bharat-ist-audit/benchmarks/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+

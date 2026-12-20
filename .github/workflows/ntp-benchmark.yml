@@ -1,0 +1,48 @@
+name: "NTP Empirical Benchmarking & Drift Telemetry"
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run NTP Benchmark
+        run: |
+          node bin/cli.js benchmark --samples 5 --save
+
+      - name: Generate SVG Chart and HTML Report
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const { generateBenchmarkSvg, generateBenchmarkHtml, DEFAULT_BENCHMARK_HISTORY, DEFAULT_SVG_PATH, DEFAULT_HTML_PATH } = require('./lib/benchmark');
+            let history = [];
+            try {
+              history = fs.readFileSync(DEFAULT_BENCHMARK_HISTORY, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+            } catch (e) {}
+            const svg = generateBenchmarkSvg(history);
+            const html = generateBenchmarkHtml(history);
+            fs.mkdirSync(path.dirname(DEFAULT_SVG_PATH), { recursive: true });
+            fs.writeFileSync(DEFAULT_SVG_PATH, svg, 'utf8');
+            fs.writeFileSync(DEFAULT_HTML_PATH, html, 'utf8');
+            console.log('Successfully generated benchmark SVG and HTML.');
+          "
+
+      - name: Commit telemetry and benchmark artifacts
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add benchmarks/history.jsonl site/benchmarks/drift-chart.svg site/benchmarks/index.html
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore(benchmark): auto-update NTP empirical telemetry and drift chart [skip ci]"
+          git push || true

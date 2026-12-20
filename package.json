@@ -15,7 +15,7 @@
     "bharat-ist-audit": "bin/cli.js"
   },
   "scripts": {
-    "test": "node --test --test-concurrency=1 test/core.test.js test/system-audit.test.js test/middleware-report.test.js test/cli.test.js test/failover.test.js test/fleet.test.js test/gov-profile.test.js test/v3-institutional.test.js",
+    "test": "node --test --test-concurrency=1 test/core.test.js test/system-audit.test.js test/middleware-report.test.js test/cli.test.js test/failover.test.js test/fleet.test.js test/gov-profile.test.js test/v3-institutional.test.js test/v2-upgrades.test.js",
     "build-directory": "node scripts/build-directory.js"
   },
   "files": [
