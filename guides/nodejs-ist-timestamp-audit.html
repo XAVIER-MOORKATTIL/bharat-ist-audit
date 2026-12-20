@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Node.js IST Timestamp Audit Guide | bharat-ist-audit</title>
+  <meta name="description" content="Integrate bharat-ist-audit into Node.js applications, Express middleware, and CI/CD pipelines for G.S.R. 761(E) compliance checking.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Node.js IST Timestamp Audit Guide | bharat-ist-audit">
+  <meta property="og:description" content="Node.js SDK and Express middleware guide for G.S.R. 761(E) compliance.">
+  <meta property="og:url" content="https://xavier-moorkattil.github.io/bharat-ist-audit/guides/nodejs-ist-timestamp-audit.html">
+  <meta property="og:image" content="https://xavier-moorkattil.github.io/bharat-ist-audit/favicon.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://xavier-moorkattil.github.io/bharat-ist-audit/guides/nodejs-ist-timestamp-audit.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-flex">
+      <div class="brand">
+        <h1>🇮🇳 Bharat IST Audit</h1>
+        <p class="tagline">Node.js SDK & Middleware Guide</p>
+      </div>
+      <div><a href="../" style="color: white; text-decoration: underline; font-weight: 600;">← Back to Portal</a></div>
+    </div>
+  </header>
+  <div class="disclaimer-banner">
+    <div class="container">
+      <strong>Statutory Authority Notice:</strong> <code>bharat-ist-audit</code> is an independent, MIT-licensed open-source engineering utility.
+    </div>
+  </div>
+  <main class="container main-content" style="max-width: 900px; margin: 40px auto;">
+    <section class="card">
+      <h2>Programmatic Auditing with `bharat-ist-audit`</h2>
+      <p style="font-size: 1.05rem; line-height: 1.6; margin-top: 15px; color: var(--text);">
+        <code>bharat-ist-audit</code> has zero runtime dependencies and runs seamlessly in Node.js >= 18. It provides programmatic utilities for validating G.S.R. 761(E) timestamp formats, auditing OS system NTP synchronization, and injecting Express/Next.js compliance headers.
+      </p>
+
+      <h3 style="margin-top: 25px; color: var(--navy);">Code Example</h3>
+      <div class="code-block-wrap" style="margin-top: 10px;">
+        <code>const { formatIST, validateGsr761Timestamp, runSystemAudit, istAuditMiddleware } = require('bharat-ist-audit');<br><br>// Format current time in IST<br>console.log(formatIST());<br><br>// Validate G.S.R. 761(E) format<br>console.log(validateGsr761Timestamp('14-12-2026-14:45:00'));<br><br>// Express middleware attaching X-IST-Timestamp & receipt headers<br>app.use(istAuditMiddleware);</code>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p><strong>Bharat IST Audit v3.1.0</strong> — Project Sovereign Chronos | Author: Xavier Moorkattil (ORCID: 0000-0002-6525-1631)</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows NTP Sync Guide for time.nplindia.org | bharat-ist-audit</title>
+  <meta name="description" content="Step-by-step remediation guide for configuring Windows Server and Client w32tm time synchronization to CSIR-NPL time.nplindia.org for G.S.R. 761(E) compliance.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Windows NTP Sync Guide for time.nplindia.org | bharat-ist-audit">
+  <meta property="og:description" content="Configure Windows w32tm for G.S.R. 761(E) compliance with CSIR-NPL time.nplindia.org.">
+  <meta property="og:url" content="https://xavier-moorkattil.github.io/bharat-ist-audit/guides/windows-ntp-sync-time-nplindia-org.html">
+  <meta property="og:image" content="https://xavier-moorkattil.github.io/bharat-ist-audit/favicon.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://xavier-moorkattil.github.io/bharat-ist-audit/guides/windows-ntp-sync-time-nplindia-org.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-flex">
+      <div class="brand">
+        <h1>🇮🇳 Bharat IST Audit</h1>
+        <p class="tagline">Windows NTP Remediation — time.nplindia.org</p>
+      </div>
+      <div><a href="../" style="color: white; text-decoration: underline; font-weight: 600;">← Back to Portal</a></div>
+    </div>
+  </header>
+  <div class="disclaimer-banner">
+    <div class="container">
+      <strong>Statutory Authority Notice:</strong> <code>bharat-ist-audit</code> is an independent, MIT-licensed open-source engineering utility.
+    </div>
+  </div>
+  <main class="container main-content" style="max-width: 900px; margin: 40px auto;">
+    <section class="card">
+      <h2>Configuring Windows `w32tm` for CSIR-NPL Traceability</h2>
+      <p style="font-size: 1.05rem; line-height: 1.6; margin-top: 15px; color: var(--text);">
+        By default, Windows operating systems synchronize time against <code>time.windows.com</code> or local Active Directory domain controllers. To comply with the Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)), Windows servers must be reconfigured to sync with CSIR-NPL's authoritative servers: <code>time.nplindia.org</code> and <code>time.nplindia.in</code>.
+      </p>
+
+      <h3 style="margin-top: 25px; color: var(--navy);">Step-by-Step PowerShell Remediation Commands</h3>
+      <p style="font-size: 0.98rem; line-height: 1.6; margin-top: 10px; color: var(--text-muted);">
+        Run the following commands in an Administrator PowerShell console:
+      </p>
+      
+      <div class="code-block-wrap" style="margin-top: 12px;">
+        <code>w32tm /config /manualpeerlist:"time.nplindia.org time.nplindia.in" /syncfromflags:manual /update</code>
+      </div>
+      
+      <div class="code-block-wrap" style="margin-top: 12px;">
+        <code>Restart-Service w32time</code>
+      </div>
+
+      <div class="code-block-wrap" style="margin-top: 12px;">
+        <code>w32tm /resync /rediscover</code>
+      </div>
+
+      <h3 style="margin-top: 25px; color: var(--navy);">Verifying Status</h3>
+      <p style="font-size: 0.98rem; line-height: 1.6; margin-top: 10px; color: var(--text-muted);">
+        Verify that the peer synchronization has updated successfully:
+      </p>
+      <div class="code-block-wrap" style="margin-top: 10px;">
+        <code>w32tm /query /status</code>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p><strong>Bharat IST Audit v3.1.0</strong> — Project Sovereign Chronos | Author: Xavier Moorkattil (ORCID: 0000-0002-6525-1631)</p>
+    </div>
+  </footer>
+</body>
+</html>

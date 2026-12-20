@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xavier-moorkattil.github.io/bharat-ist-audit/sitemap.xml

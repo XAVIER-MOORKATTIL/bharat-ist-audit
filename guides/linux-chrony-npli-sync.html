@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Chrony & NPLI Sync Guide | bharat-ist-audit</title>
+  <meta name="description" content="Configuring chrony and systemd-timesyncd on Ubuntu and RHEL Linux for G.S.R. 761(E) compliance with CSIR-NPL time.nplindia.org.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Linux Chrony & NPLI Sync Guide | bharat-ist-audit">
+  <meta property="og:description" content="Configure chrony on Ubuntu/RHEL for CSIR-NPL UTC(NPLI) compliance.">
+  <meta property="og:url" content="https://xavier-moorkattil.github.io/bharat-ist-audit/guides/linux-chrony-npli-sync.html">
+  <meta property="og:image" content="https://xavier-moorkattil.github.io/bharat-ist-audit/favicon.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://xavier-moorkattil.github.io/bharat-ist-audit/guides/linux-chrony-npli-sync.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-flex">
+      <div class="brand">
+        <h1>🇮🇳 Bharat IST Audit</h1>
+        <p class="tagline">Linux Chrony Remediation — time.nplindia.org</p>
+      </div>
+      <div><a href="../" style="color: white; text-decoration: underline; font-weight: 600;">← Back to Portal</a></div>
+    </div>
+  </header>
+  <div class="disclaimer-banner">
+    <div class="container">
+      <strong>Statutory Authority Notice:</strong> <code>bharat-ist-audit</code> is an independent, MIT-licensed open-source engineering utility.
+    </div>
+  </div>
+  <main class="container main-content" style="max-width: 900px; margin: 40px auto;">
+    <section class="card">
+      <h2>Configuring Linux Chrony for CSIR-NPL UTC(NPLI) Traceability</h2>
+      <p style="font-size: 1.05rem; line-height: 1.6; margin-top: 15px; color: var(--text);">
+        Linux distributions typically ship configured with <code>pool.ntp.org</code> or cloud provider NTP endpoints (e.g. AWS <code>169.254.169.254</code> or Google <code>metadata.google.internal</code>). To achieve G.S.R. 761(E) compliance, administrators must configure <code>chrony</code> to prioritize CSIR-NPL servers.
+      </p>
+
+      <h3 style="margin-top: 25px; color: var(--navy);">Updating `/etc/chrony/chrony.conf`</h3>
+      <p style="font-size: 0.98rem; line-height: 1.6; margin-top: 10px; color: var(--text-muted);">
+        Add or replace server entries in your chrony configuration:
+      </p>
+      <div class="code-block-wrap" style="margin-top: 10px;">
+        <code>server time.nplindia.org iburst<br>server time.nplindia.in iburst<br>server ntp.nic.in iburst</code>
+      </div>
+
+      <h3 style="margin-top: 25px; color: var(--navy);">Restarting & Verifying Sources</h3>
+      <div class="code-block-wrap" style="margin-top: 10px;">
+        <code>sudo systemctl restart chronyd<br>chronyc sources -v</code>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p><strong>Bharat IST Audit v3.1.0</strong> — Project Sovereign Chronos | Author: Xavier Moorkattil (ORCID: 0000-0002-6525-1631)</p>
+    </div>
+  </footer>
+</body>
+</html>
