@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Nation, One Time — G.S.R. 761(E) Guide | bharat-ist-audit</title>
+  <meta name="description" content="Comprehensive guide to One Nation, One Time & Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)). Understand UTC(NPLI) traceability and audit requirements.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="One Nation, One Time — G.S.R. 761(E) Guide | bharat-ist-audit">
+  <meta property="og:description" content="Comprehensive guide to One Nation, One Time & Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)).">
+  <meta property="og:url" content="https://xavier-moorkattil.github.io/bharat-ist-audit/guides/one-nation-one-time-gsr-761e.html">
+  <meta property="og:image" content="https://xavier-moorkattil.github.io/bharat-ist-audit/favicon.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://xavier-moorkattil.github.io/bharat-ist-audit/guides/one-nation-one-time-gsr-761e.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-flex">
+      <div class="brand">
+        <h1>🇮🇳 Bharat IST Audit</h1>
+        <p class="tagline">One Nation, One Time — G.S.R. 761(E) Compliance Guide</p>
+      </div>
+      <div><a href="../" style="color: white; text-decoration: underline; font-weight: 600;">← Back to Portal</a></div>
+    </div>
+  </header>
+  <div class="disclaimer-banner">
+    <div class="container">
+      <strong>Statutory Authority Notice:</strong> <code>bharat-ist-audit</code> is an independent, MIT-licensed open-source engineering utility. It is <strong>not</strong> endorsed by or affiliated with the Government of India, CSIR-NPL, or Legal Metrology.
+    </div>
+  </div>
+  <main class="container main-content" style="max-width: 900px; margin: 40px auto;">
+    <section class="card">
+      <h2>One Nation, One Time: Understanding G.S.R. 761(E)</h2>
+      <p style="font-size: 1.05rem; line-height: 1.6; margin-top: 15px; color: var(--text);">
+        The <strong>Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E))</strong>, notified on 27 August 2026 by the Department of Consumer Affairs under Section 52 of the Legal Metrology Act, 2009, establish a legally enforceable timing architecture for India. Enforceable starting <strong>25 February 2027</strong>, the rules mandate that all digital timestamps used in regulated trade, commerce, banking, telecommunications, and public administration must be traceable to India's national atomic time scale: <code>UTC(NPLI)</code> maintained by CSIR-NPL.
+      </p>
+      
+      <h3 style="margin-top: 25px; color: var(--navy);">Why Traceability Matters Over Accuracy</h3>
+      <p style="font-size: 0.98rem; line-height: 1.6; margin-top: 10px; color: var(--text-muted);">
+        Most servers and cloud infrastructure are accurate within milliseconds, but default to foreign NTP pools such as <code>time.windows.com</code> or <code>pool.ntp.org</code>. While accurate, these sources lack legal traceability to India. G.S.R. 761(E) requires provenance—proving that a system synchronizes through approved Indian sources like <code>time.nplindia.org</code>, <code>time.nplindia.in</code>, NIC NTP (<code>samay1.nic.in</code>), or ISRO NavIC.
+      </p>
+
+      <h3 style="margin-top: 25px; color: var(--navy);">Valid Timestamp Formats (Rule 5)</h3>
+      <p style="font-size: 0.98rem; line-height: 1.6; margin-top: 10px; color: var(--text-muted);">
+        Under Rule 5, valid legal timestamps must adhere to exactly two formats:
+      </p>
+      <ul style="margin-left: 20px; margin-top: 8px; font-size: 0.98rem; color: var(--text-muted); line-height: 1.6;">
+        <li><strong>Time-only format:</strong> <code>HH:MM:SS</code> (e.g., <code>14:45:00</code>)</li>
+        <li><strong>Date-time format:</strong> <code>DD-MM-YYYY-HH:MM:SS</code> (e.g., <code>14-12-2026-14:45:00</code>)</li>
+      </ul>
+
+      <h3 style="margin-top: 25px; color: var(--navy);">How to Audit Your Fleet</h3>
+      <p style="font-size: 0.98rem; line-height: 1.6; margin-top: 10px; color: var(--text-muted);">
+        Engineers can audit their servers instantly using the zero-dependency CLI:
+      </p>
+      <div class="code-block-wrap" style="margin-top: 10px;">
+        <code>npx bharat-ist-audit system-audit --report dossier.html</code>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p><strong>Bharat IST Audit v3.1.0</strong> — Project Sovereign Chronos | Author: Xavier Moorkattil (ORCID: 0000-0002-6525-1631)</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
-# llms.txt — bharat-ist-audit (v2.1.0)
+# llms.txt — bharat-ist-audit (v3.1.0)
 
-> bharat-ist-audit is a zero-dependency Node.js CLI and programmatic SDK for auditing Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)) timestamp formats, UTC(NPLI) traceability, RRSL 5-lab failover, multi-server fleet auditing, SIEM JSON export, and sovereign government intranet time synchronization.
+> bharat-ist-audit is a zero-dependency Node.js CLI and programmatic SDK for auditing Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)) timestamp formats, UTC(NPLI) traceability, RRSL 5-lab failover, multi-server fleet auditing, SIEM JSON export, and sovereign government intranet time synchronization. Target: "One Nation, One Time".
 
 ## Author & Attribution
 - **Author**: Xavier Moorkattil
@@ -18,3 +18,9 @@
 4. **Fleet Audit & SIEM JSON Export (`fleet-audit`, `--format siem-json`)**:
    - Aggregates multi-server audit results across local, SSH, HTTP targets, and stored reports into a canonical Merkle tree master SHA-256 receipt.
    - Exports deterministic UTC(NPLI)-stamped JSON log records for SIEM integration with master summary hashing.
+
+## SEO, GEO & Structured Data Architecture
+- Fully compliant with Google & AI search extraction (GEO) guidelines.
+- Semantic HTML graphs (`SoftwareApplication`, `TechArticle`, `WebPage`, `FAQPage`, `Person` with ORCID `0000-0002-6525-1631`).
+- Evergreen guides for One Nation, One Time, Windows w32tm, Linux Chrony, and Node.js IST auditing.
+
